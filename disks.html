@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Disks and transfers - Casso</title>
+<meta name="description" content="Open, search, and repair Apple II disk images with Casso Explorer, and copy real floppies with CassoLink.">
+<meta name="theme-color" content="#1b2230">
+<link rel="canonical" href="https://cassoemu.com/disks.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cassoemu.com/disks.html">
+<meta property="og:title" content="Casso Explorer and CassoLink">
+<meta property="og:description" content="Open, search, and repair Apple II disk images with Casso Explorer, and copy real floppies with CassoLink.">
+<meta property="og:image" content="https://cassoemu.com/img/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Casso on an emulated Apple monitor above two Disk II drives">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="brand" href="index.html"><img src="img/icon.png" alt="" width="36" height="36">Casso</a>
+  <nav aria-label="Main">
+    <a href="machines.html">Machines</a>
+    <a href="customize.html">Customize</a>
+    <a href="disks.html" aria-current="page">Disks and transfers</a>
+    <a href="index.html#assembler">Assembler</a>
+    <a href="https://github.com/relmer/Casso">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="title">
+  <h1>Your disks, on your PC</h1>
+  <p class="lead">Casso Explorer opens disk images. CassoLink copies the real ones.</p>
+</section>
+
+<section class="dark" id="explorer">
+  <div class="wrap">
+    <div class="head">
+      <h2>Open a disk image like a folder</h2>
+      <p>Casso Explorer works like File Explorer, except that Apple II disks and archives open too. Each disk's thumbnail is its boot screen, so a folder of mystery images looks like a shelf of games.</p>
+    </div>
+    <img class="wide" src="img/explorer.webp" width="1700" height="1193" loading="lazy" alt="Casso Explorer with a folder of WOZ images, a boot screen for each one, and Karateka in the preview pane">
+    <div class="facts">
+      <div><h3>Disks and archives</h3><p>DOS, ProDOS, Pascal, CP/M, and HFS disks open like folders, and so do ShrinkIt and ZIP archives. <a href="#formats">See every format</a></p></div>
+      <div><h3>Preview almost anything</h3><p>Read BASIC listings, view hi-res pictures, open AppleWorks documents, and see saved games as maps and rosters.</p></div>
+      <div><h3>Search inside disks</h3><p>Find a file name, or text inside a BASIC program, across a whole collection. Drag what you find straight to Windows.</p></div>
+    </div>
+    <div class="two">
+      <figure><img src="img/savedgame.webp" width="1100" height="772" loading="lazy" alt="An Ultima III saved game previewed as a map, with the party's stats below it"><figcaption>An Ultima III saved game, with the map and the party.</figcaption></figure>
+      <figure><img src="img/inspector.webp" width="1100" height="772" loading="lazy" alt="The Disk Inspector zoomed in on the flux timing of a copy-protected disk"><figcaption>The Disk Inspector finds problems on a disk and repairs the ones it can.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="beige" id="formats">
+  <div class="wrap">
+    <div class="head">
+      <h2>Disk formats</h2>
+      <p>Casso reads and writes the images you already have, and creates blank ones.</p>
+    </div>
+    <div class="woz">
+      <div><h3>WOZ</h3><p>A copy of the disk's tracks, bit by bit, the way the drive reads them.</p></div>
+      <div><h3>WOZ 2.1 with flux timing</h3><p>The exact timing between pulses on the disk, for the few disks that depend on it. Casso runs disks with flux tracks, and can create them.</p></div>
+    </div>
+    <dl class="hw">
+      <div><dt>5.25-inch</dt><dd>WOZ, DSK, DO, PO, NIB, NB2, D13 (13-sector), and APP (Trackstar)</dd></div>
+      <div><dt>3.5-inch</dt><dd>WOZ, PO, 2MG, 2IMG, and Disk Copy 4.2 (DC, DC42, IMAGE)</dd></div>
+      <div><dt>Hard disk</dt><dd>HDV, PO, 2MG, 2IMG, SIDER, and CHD (MAME)</dd></div>
+      <div><dt>Archives</dt><dd>ShrinkIt, Binary II, AppleLink (ACU), and ZIP, opened as folders in Casso Explorer</dd></div>
+      <div><dt>File systems</dt><dd>DOS 3.2, DOS 3.3, ProDOS, Pascal, CP/M, SOS, and HFS</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="dark" id="cassolink">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2>Bring your real floppies back</h2>
+        <p>Connect an Apple II to your PC, and its drives appear in Casso Explorer. Copy files and whole disks in either direction, copy-protected ones included.</p>
+        <p>With a shoebox full of floppies, use Full Send: keep feeding disks to the Apple, and the PC copies, checks, and labels each one.</p>
+        <p>Connect by serial cable, Uthernet II, or even the cassette ports. A wizard walks you through the setup.</p>
+      </div>
+      <figure><img src="img/fullsend.webp" width="1000" height="800" loading="lazy" alt="Full Send on a green Apple //c screen, ready for the first disks"><figcaption>Full Send on an Apple //c.</figcaption></figure>
+    </div>
+    <figure><img class="wide" src="img/cassolink.webp" width="1700" height="708" loading="lazy" alt="A real Apple //c's two floppy drives in Casso Explorer's navigation pane, with a DOS 3.3 disk open and its HELLO program previewed"><figcaption>A real Apple //c's drives in Casso Explorer, over a serial cable.</figcaption></figure>
+  </div>
+</section>
+
+<section class="beige next">
+  <div class="wrap">
+    <h2>Get them both</h2>
+    <p>Casso Explorer and CassoLink come with Casso.</p>
+    <p><a class="button" href="https://github.com/relmer/Casso/releases/latest">Download Casso</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <nav aria-label="Project links">
+    <a href="https://github.com/relmer/Casso">Source code</a>
+    <a href="https://github.com/relmer/Casso/blob/master/CHANGELOG.md">Changelog</a>
+    <a href="https://github.com/relmer/Casso/issues">Report a problem</a>
+    <a href="https://github.com/relmer/Casso/blob/master/LICENSE">MIT License</a>
+  </nav>
+  <p class="small">Casso is not affiliated with Apple Inc. Apple and Apple II are trademarks of Apple Inc.</p>
+</footer>
+</body>
+</html>

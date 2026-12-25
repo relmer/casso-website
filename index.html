@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casso - Apple II emulator, assembler, and disk manager for Windows</title>
+<meta name="description" content="Casso is a free, open source Apple II emulator, 6502/65C02 assembler, and disk manager for Windows.">
+<meta name="theme-color" content="#1b2230">
+<link rel="canonical" href="https://cassoemu.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cassoemu.com/">
+<meta property="og:title" content="Casso - Your Apple II Swiss Army knife">
+<meta property="og:description" content="Casso is a free, open source Apple II emulator, 6502/65C02 assembler, and disk manager for Windows.">
+<meta property="og:image" content="https://cassoemu.com/img/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Casso on an emulated Apple monitor above two Disk II drives">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+<script src="picker.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="brand" href="index.html"><img src="img/icon.png" alt="" width="36" height="36">Casso</a>
+  <nav aria-label="Main">
+    <a href="machines.html">Machines</a>
+    <a href="customize.html">Customize</a>
+    <a href="disks.html">Disks and transfers</a>
+    <a href="index.html#assembler">Assembler</a>
+    <a href="https://github.com/relmer/Casso">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero">
+  <div class="intro">
+    <h1>Your Apple&nbsp;II Swiss Army knife</h1>
+    <p class="lead">An emulator, a 6502 assembler, and a disk manager, all in one Windows app. Run your old software, open your old disks, and write something new.</p>
+    <p class="actions">
+      <a class="button" href="https://github.com/relmer/Casso/releases/latest">Download Casso</a>
+      <a class="quiet" href="#download">Other ways to install</a>
+    </p>
+    <p class="small">Free and open source, for Windows 10 and 11.</p>
+  </div>
+  <img class="scene" src="img/machine-2cplus.webp" width="1840" height="870" alt="Casso's 3D desk: an Apple //c Plus monitor at the ProDOS 2.4.3 menu, beside a 3.5-inch drive" fetchpriority="high">
+</section>
+
+<div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<section class="beige" id="emulator">
+  <div class="wrap">
+    <div class="head">
+      <h2>The Apple II you remember, down to the drive noise</h2>
+      <p>Pick a machine and the whole desk changes to match: monitor, drives, and all. Casso downloads the ROMs the first time you run it, with your permission.</p>
+    </div>
+<div class="picker">
+  <div class="tabs" aria-label="Machines"><a href="#apple-2">Apple ][</a><a href="#apple-2-plus">Apple ][+</a><a href="#apple-2e">Apple //e</a><a href="#apple-2e-enhanced">Apple //e Enhanced</a><a href="#apple-2c">Apple //c</a><a href="#apple-2c-plus">Apple //c Plus</a></div>
+  <section class="machine" id="apple-2">
+    <img src="img/machine-2.webp" width="1362" height="644" alt="The Apple ][ desk: a beige monitor with a short Integer BASIC program on its green screen, beside two stacked Disk II drives">
+    <div>
+      <h3>Apple ][</h3>
+      <p class="spec">1977, 6502 at 1 MHz, 48 KB</p>
+      <p>Integer BASIC in ROM, and a blinking cursor waiting for you.</p>
+      <p><a href="machines.html#apple-2">What the Apple ][ supports</a></p>
+    </div>
+  </section>
+  <section class="machine" id="apple-2-plus">
+    <img src="img/machine-2plus.webp" width="1362" height="644" loading="lazy" alt="The Apple ][+ desk: a beige monitor running Hard Hat Mack in color, beside two stacked Disk II drives">
+    <div>
+      <h3>Apple ][+</h3>
+      <p class="spec">1979, 6502 at 1 MHz, 64 KB</p>
+      <p>Applesoft BASIC in ROM, and a Language Card in slot 0.</p>
+      <p><a href="machines.html#apple-2-plus">What the Apple ][+ supports</a></p>
+    </div>
+  </section>
+  <section class="machine" id="apple-2e">
+    <img src="img/machine-2e.webp" width="1362" height="644" loading="lazy" alt="The Apple //e desk: a beige monitor with a cassowary in color, beside two stacked Disk II drives">
+    <div>
+      <h3>Apple //e</h3>
+      <p class="spec">1983, 6502 at 1 MHz, 128 KB</p>
+      <p>Lowercase, 80 columns, and double hi-res graphics.</p>
+      <p><a href="machines.html#apple-2e">What the Apple //e supports</a></p>
+    </div>
+  </section>
+  <section class="machine" id="apple-2e-enhanced">
+    <img src="img/machine-2ee.webp" width="1600" height="870" loading="lazy" alt="The Enhanced //e desk: a monitor showing the Total Replay menu, on top of two Disk II drives, with an Apple SCSI hard disk to the left">
+    <div>
+      <h3>Apple //e Enhanced</h3>
+      <p class="spec">1985, 65C02 at 1 MHz, 128 KB</p>
+      <p>A 65C02 and MouseText. This one is running Total Replay from a SCSI hard disk.</p>
+      <p><a href="machines.html#apple-2e-enhanced">What the Apple //e Enhanced supports</a></p>
+    </div>
+  </section>
+  <section class="machine" id="apple-2c">
+    <img src="img/machine-2c.webp" width="1362" height="644" loading="lazy" alt="The Apple //c desk: a rounded platinum monitor with a green cassowary, beside a UniDisk 3.5 stacked on a 5.25-inch drive">
+    <div>
+      <h3>Apple //c</h3>
+      <p class="spec">1984, 65C02 at 1 MHz, 128 KB</p>
+      <p>No slots. The drive is built in, and everything else plugs into the back.</p>
+      <p><a href="machines.html#apple-2c">What the Apple //c supports</a></p>
+    </div>
+  </section>
+  <section class="machine" id="apple-2c-plus">
+    <img src="img/machine-2cplus.webp" width="1840" height="870" loading="lazy" alt="The Apple //c Plus desk: a rounded platinum monitor at the ProDOS 2.4.3 menu, beside an Apple 3.5 Drive">
+    <div>
+      <h3>Apple //c Plus</h3>
+      <p class="spec">1988, 65C02 at up to 4 MHz, 128 KB</p>
+      <p>The last and fastest of the line, with an accelerator and a 3.5-inch drive inside.</p>
+      <p><a href="machines.html#apple-2c-plus">What the Apple //c Plus supports</a></p>
+    </div>
+  </section>
+</div>
+    <div class="flat">
+      <div class="head">
+        <h3>Short on space? Go 2D.</h3>
+        <p>Three flat themes fill the window with the Apple's screen. In full screen, the menus, toolbar, and drives hide until you need them.</p>
+        <p><a href="customize.html#themes">Compare the themes</a></p>
+      </div>
+      <div class="four">
+        <figure><img src="img/small-dark-modern.webp" width="640" height="493" loading="lazy" alt="The Dark Modern theme, with a slim drive bar under the picture"><figcaption>Dark Modern</figcaption></figure>
+        <figure><img src="img/small-phosphor.webp" width="640" height="493" loading="lazy" alt="The Phosphor theme, in green on black with scanlines"><figcaption>Phosphor</figcaption></figure>
+        <figure><img src="img/small-retro-terminal.webp" width="640" height="493" loading="lazy" alt="The Retro Terminal theme, with dark green menus"><figcaption>Retro Terminal</figcaption></figure>
+        <figure><img src="img/full-screen.webp" width="640" height="493" loading="lazy" alt="Lode Runner filling the whole display, with no menus or toolbar"><figcaption>Full screen</figcaption></figure>
+      </div>
+    </div>
+    <div class="three">
+      <figure><img src="img/karateka.webp" width="900" height="801" loading="lazy" alt="Karateka running on the emulated monitor, the hero facing the first guard"><figcaption>Karateka</figcaption></figure>
+      <figure><img src="img/choplifter.webp" width="900" height="801" loading="lazy" alt="Choplifter's title screen on the emulated monitor"><figcaption>Choplifter</figcaption></figure>
+      <figure><img src="img/loderunner.webp" width="900" height="801" loading="lazy" alt="Lode Runner running on the emulated monitor"><figcaption>Lode Runner</figcaption></figure>
+    </div>
+    <div class="facts">
+      <div><h3>Nearly any disk image</h3><p>WOZ, including WOZ 2.1 with flux timing, plus DSK, PO, NIB, 2MG, HDV, and more. <a href="disks.html#formats">See every format</a></p></div>
+      <div><h3>The right picture</h3><p>Color, green, amber, and white monitors, with scanlines, bloom, and phosphor trails you can adjust or turn off.</p></div>
+      <div><h3>Cards for your slots</h3><p>Mockingboard sound and speech, Super Serial Card, Uthernet II networking, memory expansion, 3.5-inch drives, and hard disks.</p></div>
+    </div>
+    <div class="two">
+      <figure><img src="img/printer.webp" width="1100" height="878" loading="lazy" alt="The 3D ImageWriter II with a printout feeding out on fanfold paper"><figcaption>Print to an ImageWriter II, then save the page or send it to a real printer.</figcaption></figure>
+      <figure><img src="img/tape.webp" width="1100" height="730" loading="lazy" alt="The Casso desk with a Panasonic cassette recorder beside the monitor and drives"><figcaption>Load programs from a cassette recording, or save to a blank tape.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="customize">
+  <div class="wrap split">
+    <div>
+      <h2>Set it up your way</h2>
+      <p>Put a card in any slot, plug drives into a //c, and pick one of four themes. Keep the drives on the desk, or tuck them away until you need them.</p>
+      <p><a href="customize.html">See the settings and themes</a></p>
+    </div>
+    <img src="img/settings-slots.webp" width="975" height="1092" loading="lazy" alt="The Slots tab in Settings, with a card in each slot and the Super Serial Card's DIP switches">
+  </div>
+</section>
+
+<section class="beige" id="disks">
+  <div class="wrap">
+    <div class="head">
+      <h2>Open a disk image like a folder</h2>
+      <p>Casso Explorer opens Apple II disks and archives, previews what's on them, and copies files to and from a real Apple II.</p>
+      <p><a href="disks.html">See Casso Explorer and CassoLink</a></p>
+    </div>
+    <img class="wide" src="img/explorer.webp" width="1700" height="1193" loading="lazy" alt="Casso Explorer with a folder of WOZ images, a boot screen for each one, and Karateka in the preview pane">
+  </div>
+</section>
+
+<section class="dark" id="assembler">
+  <div class="wrap split">
+    <div>
+      <h2>From source to a bootable disk</h2>
+      <p>CassoCli assembles AS65 and Merlin source for the 6502 and 65C02, and writes the result straight onto a disk image. Boot it in Casso and try it.</p>
+      <p>It also turns a binary back into source that assembles to the same bytes, and runs 6502 code without opening the emulator.</p>
+      <p><a href="https://github.com/relmer/Casso/blob/master/docs/Assembler.md">Read the assembler guide</a></p>
+    </div>
+    <pre tabindex="0" aria-label="Example commands"><code><b># Make a bootable disk</b>
+CassoCli disk create mydisk.dsk --bootable
+
+<b># Assemble a program onto it</b>
+CassoCli as65 prog.a65 --disk mydisk.dsk --as PROG
+
+<b># Boot it, then BRUN PROG</b>
+Casso --disk1 mydisk.dsk</code></pre>
+  </div>
+</section>
+
+<section class="beige" id="download">
+  <div class="wrap">
+    <div class="head">
+      <h2>Get Casso</h2>
+      <p>Casso checks for new versions and can update itself.</p>
+    </div>
+    <dl class="get">
+      <div><dt>Installer</dt><dd>The best choice for most people. Get the <code>.msixbundle</code> file, for Intel, AMD, and ARM PCs.</dd><dd><a class="button" href="https://github.com/relmer/Casso/releases/latest">Go to the latest release</a></dd></div>
+      <div><dt>winget</dt><dd>Run this in a terminal. A new version can take a few days to get here.</dd><dd><code class="cmd">winget install relmer.Casso</code></dd></div>
+      <div><dt>Portable</dt><dd>Get the <code>x64</code> zip for Intel and AMD, or <code>ARM64</code> for Snapdragon PCs. Unzip it anywhere.</dd><dd><a href="https://github.com/relmer/Casso/releases">See all releases</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="dark why">
+  <div class="wrap split">
+    <div>
+      <h2>Why "Casso"?</h2>
+      <p>An emu is the obvious mascot for an emulator. The cassowary is its larger, flightless, considerably more dangerous cousin, and Casso to his friends.</p>
+      <p class="small">Photo by <a href="https://bunyipco.blogspot.com/2015/04/cassowary-update.html">Mr. Smiley / BunyipCo</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>, resized.</p>
+    </div>
+    <img src="img/cassowary.webp" width="640" height="1164" loading="lazy" alt="Close-up of a southern cassowary, with a tall brown casque and a bright blue neck">
+  </div>
+</section>
+
+
+</main>
+
+<footer>
+  <nav aria-label="Project links">
+    <a href="https://github.com/relmer/Casso">Source code</a>
+    <a href="https://github.com/relmer/Casso/blob/master/CHANGELOG.md">Changelog</a>
+    <a href="https://github.com/relmer/Casso/issues">Report a problem</a>
+    <a href="https://github.com/relmer/Casso/blob/master/LICENSE">MIT License</a>
+  </nav>
+  <p class="small">Casso is not affiliated with Apple Inc. Apple and Apple II are trademarks of Apple Inc.</p>
+</footer>
+</body>
+</html>
