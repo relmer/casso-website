@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Casso - Apple II emulator, assembler, and disk manager for Windows</title>
-<meta name="description" content="Casso is a free, open source Apple II emulator, 6502/65C02 assembler, and disk manager for Windows.">
+<title>Casso - Apple II emulator and disk manager for Windows</title>
+<meta name="description" content="Run Apple II software on Windows 10 and 11. Casso is a free, open source Apple II emulator, 6502/65C02 assembler, and disk manager in one app.">
 <meta name="theme-color" content="#1b2230">
 <link rel="canonical" href="https://cassoemu.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cassoemu.com/">
 <meta property="og:title" content="Casso - Your Apple II Swiss Army knife">
-<meta property="og:description" content="Casso is a free, open source Apple II emulator, 6502/65C02 assembler, and disk manager for Windows.">
+<meta property="og:description" content="Run Apple II software on Windows 10 and 11. Casso is a free, open source Apple II emulator, 6502/65C02 assembler, and disk manager in one app.">
 <meta property="og:image" content="https://cassoemu.com/img/social-preview.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
@@ -21,6 +21,39 @@
 <script src="picker.js" defer></script>
 <script src="download.js" defer></script>
 <script src="viewer.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "Casso",
+      "alternateName": "Casso Apple II emulator",
+      "url": "https://cassoemu.com/"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Casso",
+      "description": "Casso is a free, open source Apple II emulator, 6502/65C02 assembler, and disk manager for Windows.",
+      "url": "https://cassoemu.com/",
+      "image": "https://cassoemu.com/img/social-preview.png",
+      "screenshot": "https://cassoemu.com/img/machine-2cplus.webp",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "softwareVersion": "1.35.1",
+      "downloadUrl": "https://github.com/relmer/Casso/releases/latest",
+      "license": "https://github.com/relmer/Casso/blob/master/LICENSE",
+      "sameAs": "https://github.com/relmer/Casso",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -41,13 +74,13 @@
 <section class="hero">
   <div class="intro">
     <h1>Your Apple&nbsp;II Swiss Army knife</h1>
-    <p class="lead">An emulator, a 6502 assembler, and a disk manager, all in one Windows app. Run your old software, open your old disks, and write something new.</p>
+    <p class="lead">An Apple&nbsp;II emulator, a 6502 assembler, and a disk manager, all in one Windows app. Run your old software, open your old disks, and write something new.</p>
     <p class="actions">
-      <a class="button installer" href="https://github.com/relmer/Casso/releases/download/v1.35.0/Casso-1.35.0.msixbundle">Download Casso</a>
+      <a class="button installer" href="https://github.com/relmer/Casso/releases/download/v1.35.1/Casso-1.35.1.msixbundle">Download Casso</a>
       <a class="quiet" href="https://github.com/relmer/Casso/releases/latest">Release notes and other downloads</a>
       <a class="quiet" href="https://github.com/relmer/Casso">Source code on GitHub</a>
     </p>
-    <p class="small">Version <span class="version">1.35.0</span>. Free and open source, for Windows 10 and 11.</p>
+    <p class="small">Version <span class="version">1.35.1</span>. Free and open source, for Windows 10 and 11.</p>
   </div>
   <a class="zoom" href="img/machine-2cplus.webp"><img class="scene" src="img/machine-2cplus.webp" width="1840" height="870" alt="Casso's 3D desk: an Apple //c Plus monitor at the ProDOS 2.4.3 menu, beside a 3.5-inch drive" fetchpriority="high"></a>
 </section>
@@ -270,7 +303,7 @@ Casso --disk1 mydisk.dsk</code></pre>
       <p>Casso checks for new versions and can update itself. Want to see how it works, or build it yourself? <a href="https://github.com/relmer/Casso">Get the source code on GitHub</a>.</p>
     </div>
     <dl class="get">
-      <div><dt>Installer</dt><dd>The best choice for most people. It works on Intel, AMD, and ARM PCs.</dd><dd><a class="button installer" href="https://github.com/relmer/Casso/releases/download/v1.35.0/Casso-1.35.0.msixbundle">Download the installer</a></dd></div>
+      <div><dt>Installer</dt><dd>The best choice for most people. It works on Intel, AMD, and ARM PCs.</dd><dd><a class="button installer" href="https://github.com/relmer/Casso/releases/download/v1.35.1/Casso-1.35.1.msixbundle">Download the installer</a></dd></div>
       <div><dt>winget</dt><dd>Run this in a terminal. A new version can take a few days to get here.</dd><dd><code class="cmd">winget install relmer.Casso</code></dd></div>
       <div><dt>Portable</dt><dd>Get the <code>x64</code> zip for Intel and AMD, or <code>ARM64</code> for Snapdragon PCs. Unzip it anywhere.</dd><dd><a href="https://github.com/relmer/Casso/releases">See all releases</a></dd></div>
     </dl>
