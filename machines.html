@@ -19,6 +19,7 @@
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="style.css">
 <script src="picker.js" defer></script>
+<script src="viewer.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -46,7 +47,7 @@
 <div class="picker" data-hash>
   <div class="tabs" aria-label="Machines"><a href="#apple-2">Apple ][</a><a href="#apple-2-plus">Apple ][+</a><a href="#apple-2e">Apple //e</a><a href="#apple-2e-enhanced">Apple //e Enhanced</a><a href="#apple-2c">Apple //c</a><a href="#apple-2c-plus">Apple //c Plus</a></div>
   <section class="machine" id="apple-2">
-    <img src="img/machine-2.webp" width="1362" height="644" alt="The Apple ][ desk: a beige monitor with a short Integer BASIC program on its green screen, beside two stacked Disk II drives">
+    <a class="zoom" href="img/machine-2.webp"><img src="img/machine-2.webp" width="1362" height="644" alt="The Apple ][ desk: a beige monitor with a short Integer BASIC program on its green screen, beside two stacked Disk II drives"></a>
     <div>
       <h2>Apple ][</h2>
       <p class="spec">1977, 6502 at 1 MHz, 48 KB</p>
@@ -65,7 +66,7 @@
     </div>
   </section>
   <section class="machine" id="apple-2-plus">
-    <img src="img/machine-2plus.webp" width="1362" height="644" loading="lazy" alt="The Apple ][+ desk: a beige monitor running Hard Hat Mack in color, beside two stacked Disk II drives">
+    <a class="zoom" href="img/machine-2plus.webp"><img src="img/machine-2plus.webp" width="1362" height="644" loading="lazy" alt="The Apple ][+ desk: a beige monitor running Hard Hat Mack in color, beside two stacked Disk II drives"></a>
     <div>
       <h2>Apple ][+</h2>
       <p class="spec">1979, 6502 at 1 MHz, 64 KB</p>
@@ -84,7 +85,7 @@
     </div>
   </section>
   <section class="machine" id="apple-2e">
-    <img src="img/machine-2e.webp" width="1362" height="644" loading="lazy" alt="The Apple //e desk: a beige monitor with a cassowary in color, beside two stacked Disk II drives">
+    <a class="zoom" href="img/machine-2e.webp"><img src="img/machine-2e.webp" width="1362" height="644" loading="lazy" alt="The Apple //e desk: a beige monitor with a cassowary in color, beside two stacked Disk II drives"></a>
     <div>
       <h2>Apple //e</h2>
       <p class="spec">1983, 6502 at 1 MHz, 128 KB</p>
@@ -103,7 +104,7 @@
     </div>
   </section>
   <section class="machine" id="apple-2e-enhanced">
-    <img src="img/machine-2ee.webp" width="1600" height="870" loading="lazy" alt="The Enhanced //e desk: a monitor showing the Total Replay menu, on top of two Disk II drives, with an Apple SCSI hard disk to the left">
+    <a class="zoom" href="img/machine-2ee.webp"><img src="img/machine-2ee.webp" width="1600" height="870" loading="lazy" alt="The Enhanced //e desk: a monitor showing the Total Replay menu, on top of two Disk II drives, with an Apple SCSI hard disk to the left"></a>
     <div>
       <h2>Apple //e Enhanced</h2>
       <p class="spec">1985, 65C02 at 1 MHz, 128 KB</p>
@@ -122,7 +123,7 @@
     </div>
   </section>
   <section class="machine" id="apple-2c">
-    <img src="img/machine-2c.webp" width="1362" height="644" loading="lazy" alt="The Apple //c desk: a rounded platinum monitor with a green cassowary, beside a UniDisk 3.5 stacked on a 5.25-inch drive">
+    <a class="zoom" href="img/machine-2c.webp"><img src="img/machine-2c.webp" width="1362" height="644" loading="lazy" alt="The Apple //c desk: a rounded platinum monitor with a green cassowary, beside a UniDisk 3.5 stacked on a 5.25-inch drive"></a>
     <div>
       <h2>Apple //c</h2>
       <p class="spec">1984, 65C02 at 1 MHz, 128 KB</p>
@@ -130,7 +131,7 @@
       <dl class="hw">
         <div><dt>Built-in drive</dt><dd>5.25-inch</dd></div>
         <div><dt>Disk port</dt><dd>Up to three more drives: UniDisk 3.5, and one 5.25-inch</dd></div>
-        <div><dt>Serial ports</dt><dd>Two, for an ImageWriter II, a modem, a COM port, or TCP</dd></div>
+        <div><dt>Serial ports</dt><dd>Two, built in</dd></div>
         <div><dt>Mouse</dt><dd>The //c mouse, moved by your PC's mouse</dd></div>
         <div><dt>Memory</dt><dd>Memory expansion, 256 KB to 1 MB</dd></div>
         <div><dt>Clock</dt><dd>No-slot clock</dd></div>
@@ -140,7 +141,7 @@
     </div>
   </section>
   <section class="machine" id="apple-2c-plus">
-    <img src="img/machine-2cplus.webp" width="1840" height="870" loading="lazy" alt="The Apple //c Plus desk: a rounded platinum monitor at the ProDOS 2.4.3 menu, beside an Apple 3.5 Drive">
+    <a class="zoom" href="img/machine-2cplus.webp"><img src="img/machine-2cplus.webp" width="1840" height="870" loading="lazy" alt="The Apple //c Plus desk: a rounded platinum monitor at the ProDOS 2.4.3 menu, beside an Apple 3.5 Drive"></a>
     <div>
       <h2>Apple //c Plus</h2>
       <p class="spec">1988, 65C02 at up to 4 MHz, 128 KB</p>
@@ -148,7 +149,7 @@
       <dl class="hw">
         <div><dt>Built-in drive</dt><dd>3.5-inch, for 800 KB disks</dd></div>
         <div><dt>Disk port</dt><dd>Up to three more drives: UniDisk 3.5, one Apple 3.5 Drive, and two 5.25-inch</dd></div>
-        <div><dt>Serial ports</dt><dd>Two, for an ImageWriter II, a modem, a COM port, or TCP</dd></div>
+        <div><dt>Serial ports</dt><dd>Two, built in</dd></div>
         <div><dt>Mouse</dt><dd>The //c mouse, moved by your PC's mouse</dd></div>
         <div><dt>Memory</dt><dd>Memory expansion, 256 KB to 1 MB</dd></div>
         <div><dt>Clock</dt><dd>No-slot clock</dd></div>
@@ -165,7 +166,7 @@
 <section class="beige next">
   <div class="wrap">
     <h2>Slots or ports?</h2>
-    <p>Machines with slots take cards. The //c models have serial ports and a disk port. Either way, you set them up in one place.</p>
+    <p>Machines with slots take cards. The //c models take drives on the disk port. Either way, you set them up in one place.</p>
     <p><a href="customize.html">See the settings</a></p>
   </div>
 </section>

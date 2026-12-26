@@ -18,6 +18,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="style.css">
+<script src="download.js" defer></script>
+<script src="viewer.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,17 +46,22 @@
   <div class="wrap">
     <div class="head">
       <h2>Open a disk image like a folder</h2>
-      <p>Casso Explorer works like File Explorer, except that Apple II disks and archives open too. Each disk's thumbnail is its boot screen, so a folder of mystery images looks like a shelf of games.</p>
+      <p>Casso Explorer works like File Explorer, except that Apple II disks and archives open too. Browse the files, preview them, and copy them to and from Windows.</p>
     </div>
-    <img class="wide" src="img/explorer.webp" width="1700" height="1193" loading="lazy" alt="Casso Explorer with a folder of WOZ images, a boot screen for each one, and Karateka in the preview pane">
+    <figure><a class="zoom" href="img/explorer-disk.webp"><img class="wide" src="img/explorer-disk.webp" width="1651" height="1159" loading="lazy" alt="Casso Explorer with a ProDOS disk image open like a folder: its files with their dates, types, and sizes, and a BASIC program listed in the preview pane"></a><figcaption>A ProDOS disk image, with a BASIC program in the preview</figcaption></figure>
     <div class="facts">
       <div><h3>Disks and archives</h3><p>DOS, ProDOS, Pascal, CP/M, and HFS disks open like folders, and so do ShrinkIt and ZIP archives. <a href="#formats">See every format</a></p></div>
       <div><h3>Preview almost anything</h3><p>Read BASIC listings, view hi-res pictures, open AppleWorks documents, and see saved games as maps and rosters.</p></div>
       <div><h3>Search inside disks</h3><p>Find a file name, or text inside a BASIC program, across a whole collection. Drag what you find straight to Windows.</p></div>
     </div>
-    <div class="two">
-      <figure><img src="img/savedgame.webp" width="1100" height="772" loading="lazy" alt="An Ultima III saved game previewed as a map, with the party's stats below it"><figcaption>An Ultima III saved game, with the map and the party.</figcaption></figure>
-      <figure><img src="img/inspector.webp" width="1100" height="772" loading="lazy" alt="The Disk Inspector zoomed in on the flux timing of a copy-protected disk"><figcaption>The Disk Inspector finds problems on a disk and repairs the ones it can.</figcaption></figure>
+    <div class="head thumbs">
+      <h2>See what's on every disk</h2>
+      <p>Casso Explorer boots each disk in the background and saves the screen as its thumbnail. A folder of mystery images looks like a shelf of games.</p>
+    </div>
+    <figure><a class="zoom" href="img/full/explorer.webp"><img class="wide" src="img/explorer.webp" width="1700" height="1193" loading="lazy" alt="Casso Explorer with a folder of WOZ images, a boot screen for each one, and Karateka in the preview pane"></a><figcaption>A folder of WOZ images, with automatic thumbnails</figcaption></figure>
+    <div class="two more">
+      <figure><a class="zoom" href="img/full/savedgame.webp"><img src="img/savedgame.webp" width="1100" height="772" loading="lazy" alt="An Ultima III saved game previewed as a map, with the party's stats below it"></a><figcaption>An Ultima III saved game, with the map and the party.</figcaption></figure>
+      <figure><a class="zoom" href="img/full/inspector.webp"><img src="img/inspector.webp" width="1100" height="772" loading="lazy" alt="The Disk Inspector zoomed in on the flux timing of a copy-protected disk"></a><figcaption>The Disk Inspector finds problems on a disk and repairs the ones it can.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -88,9 +95,9 @@
         <p>With a shoebox full of floppies, use Full Send: keep feeding disks to the Apple, and the PC copies, checks, and labels each one.</p>
         <p>Connect by serial cable, Uthernet II, or even the cassette ports. A wizard walks you through the setup.</p>
       </div>
-      <figure><img src="img/fullsend.webp" width="1000" height="800" loading="lazy" alt="Full Send on a green Apple //c screen, ready for the first disks"><figcaption>Full Send on an Apple //c.</figcaption></figure>
+      <figure><a class="zoom" href="img/full/fullsend.webp"><img src="img/fullsend.webp" width="1000" height="800" loading="lazy" alt="Full Send on a green Apple //c screen, ready for the first disks"></a><figcaption>Full Send on an Apple //c.</figcaption></figure>
     </div>
-    <figure><img class="wide" src="img/cassolink.webp" width="1700" height="708" loading="lazy" alt="A real Apple //c's two floppy drives in Casso Explorer's navigation pane, with a DOS 3.3 disk open and its HELLO program previewed"><figcaption>A real Apple //c's drives in Casso Explorer, over a serial cable.</figcaption></figure>
+    <figure><a class="zoom" href="img/full/cassolink.webp"><img class="wide" src="img/cassolink.webp" width="1700" height="708" loading="lazy" alt="A real Apple //c's two floppy drives in Casso Explorer's navigation pane, with a DOS 3.3 disk open and its HELLO program previewed"></a><figcaption>A real Apple //c's drives in Casso Explorer, over a serial cable.</figcaption></figure>
   </div>
 </section>
 
@@ -98,7 +105,7 @@
   <div class="wrap">
     <h2>Get them both</h2>
     <p>Casso Explorer and CassoLink come with Casso.</p>
-    <p><a class="button" href="https://github.com/relmer/Casso/releases/latest">Download Casso</a></p>
+    <p class="actions"><a class="button installer" href="https://github.com/relmer/Casso/releases/download/v1.35.0/Casso-1.35.0.msixbundle">Download Casso</a> <a class="quiet" href="https://github.com/relmer/Casso/releases/latest">Release notes and other downloads</a></p>
   </div>
 </section>
 
