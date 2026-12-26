@@ -13,11 +13,6 @@ for (const picker of document.querySelectorAll('.picker')) {
     if (focus) tabs[index].focus();
   };
 
-  const choose = (index, focus) => {
-    select(index, focus);
-    if ('hash' in picker.dataset) history.replaceState(null, '', tabs[index].hash);
-  };
-
   const fromHash = () => Math.max(0, tabs.findIndex(tab => tab.hash === location.hash));
 
   list.setAttribute('role', 'tablist');
@@ -27,16 +22,22 @@ for (const picker of document.querySelectorAll('.picker')) {
     tab.setAttribute('aria-controls', panels[i].id);
     panels[i].setAttribute('role', 'tabpanel');
     panels[i].setAttribute('aria-labelledby', tab.id);
-    tab.addEventListener('click', event => { event.preventDefault(); choose(i, true); });
+    tab.addEventListener('click', event => { event.preventDefault(); select(i, true); });
     tab.addEventListener('keydown', event => {
       const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1, ' ': i }[event.key];
       if (next === undefined) return;
       event.preventDefault();
-      choose((next + tabs.length) % tabs.length, true);
+      select((next + tabs.length) % tabs.length, true);
     });
   });
 
   picker.classList.add('ready');
   select(fromHash());
-  if ('hash' in picker.dataset) addEventListener('hashchange', () => select(fromHash()));
+  addEventListener('hashchange', () => { if (tabs.some(tab => tab.hash === location.hash)) select(fromHash()); });
+
+  // Opening or closing one hardware list does the same to the others, for a tab change.
+  const lists = panels.map(panel => panel.querySelector('details'));
+  lists.forEach((details, i) => details.addEventListener('toggle', () => {
+    if (!panels[i].hidden) for (const other of lists) other.open = details.open;
+  }));
 }

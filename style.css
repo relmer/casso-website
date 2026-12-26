@@ -53,7 +53,15 @@ code,pre { font-family:"Cascadia Mono",Consolas,monospace; }
 .machine + .machine { margin-top:24px; }
 .ready .machine { margin:0; border-radius:0 0 6px 6px; }
 .machine { scroll-margin-top:90px; }
-.machine[hidden] { display:none; }
+/* Every panel is in the same grid cell, so the blue area is the same size on each tab. */
+.ready { display:grid; grid-template-columns:minmax(0,1fr); }
+.ready .machine { grid-area:2/1; align-content:start; }
+.machine[hidden] { visibility:hidden; }
+.machine details { grid-column:1/-1; border-top:1px solid #3a465a; }
+.machine summary { padding:14px 0 0; font-size:18px; color:var(--link); cursor:pointer; }
+.machine summary:hover { text-decoration:underline; }
+.machine .hw { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px 32px; }
+.machine .hw div { display:block; padding:0; border:0; }
 .machine img { width:100%; aspect-ratio:1840/870; object-fit:contain; }
 .beige .machine a { color:var(--link); }
 .beige .machine :focus-visible { outline-color:var(--green); }
@@ -68,7 +76,6 @@ code,pre { font-family:"Cascadia Mono",Consolas,monospace; }
 .woz { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin-bottom:32px; }
 .woz div { background:var(--desk); color:var(--cream); padding:24px; border-radius:6px; }
 .woz p { margin:0; }
-.shots figure + figure { margin-top:28px; }
 .hw { margin:20px 0 0; font-size:16px; line-height:1.45; }
 .hw div { display:grid; grid-template-columns:minmax(0,9em) minmax(0,1fr); gap:12px; padding:8px 0; border-top:1px solid #3a465a; }
 .hw dt { font:inherit; line-height:inherit; color:var(--soft); margin:0; }
@@ -78,9 +85,6 @@ code,pre { font-family:"Cascadia Mono",Consolas,monospace; }
 #formats .hw dt { color:var(--ink); font-weight:600; }
 .title { padding:32px max(4vw,16px,50% - 660px) 48px; }
 .title .lead { margin-bottom:0; }
-.tight { padding-top:32px; }
-.shots { align-items:start; }
-.shots h3 { margin-top:28px; }
 .next h2 { margin-bottom:12px; }
 .three,.two,.facts,.get { display:grid; gap:24px; }
 .three,.facts,.get { grid-template-columns:repeat(3,minmax(0,1fr)); }
@@ -112,6 +116,7 @@ footer p { margin:12px 0 0; max-width:none; }
   .woz { grid-template-columns:minmax(0,1fr); }
   .hero,.split,.two,.machine { grid-template-columns:minmax(0,1fr); }
   .three,.facts,.get { grid-template-columns:minmax(0,1fr); }
+  .machine .hw { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 20px; }
   .bar nav { gap:0 18px; font-size:16px; }
   .tabs a { padding:10px 12px; font-size:16px; }
 }

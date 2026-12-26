@@ -83,7 +83,7 @@ viewer.addEventListener('keydown', event => {
 // Closing goes back to the last picture shown, or to the one that was clicked if the last one is on a hidden tab.
 viewer.addEventListener('close', () => {
   const last = pictures[current];
-  (opener.href !== last.href && last.offsetParent ? last : opener).focus();
+  (opener.href !== last.href && last.checkVisibility({ visibilityProperty: true }) ? last : opener).focus();
 });
 
 picture.addEventListener('load', update);
