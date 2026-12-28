@@ -19,3 +19,6 @@ out of date.
 
 `sitemap.xml` lists the pages for search engines. When you add or change a page,
 update its entry.
+
+Each page ends with the Cloudflare Web Analytics script, which counts visits
+without cookies. Add it to any new page.
