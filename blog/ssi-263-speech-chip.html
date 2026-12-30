@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading the SSI-263 speech chip from a die photo - Casso</title>
+<meta name="description" content="How the phoneme ROM of the Votrax SSI-263, the Mockingboard speech chip for the Apple II, was read from a die photo and decoded.">
+<meta name="theme-color" content="#1b2230">
+<link rel="canonical" href="https://cassoemu.com/blog/ssi-263-speech-chip.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cassoemu.com/blog/ssi-263-speech-chip.html">
+<meta property="og:title" content="Nobody had ever read the bits">
+<meta property="og:description" content="How the phoneme ROM of the Votrax SSI-263, the Mockingboard speech chip for the Apple II, was read from a die photo and decoded.">
+<meta property="og:image" content="https://cassoemu.com/img/blog/hal.webp">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="1273">
+<meta property="og:image:alt" content="Casso&#x27;s 3D desk with HAL 9000&#x27;s red eye on the monitor and the words Daisy Daisy">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../style.css">
+<script src="../viewer.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="brand" href="../index.html"><img src="../img/icon.png" alt="" width="36" height="36">Casso</a>
+  <nav aria-label="Main">
+    <a href="../index.html#emulator">Machines</a>
+    <a href="../customize.html">Customize</a>
+    <a href="../disks.html">Disks and transfers</a>
+    <a href="../index.html#assembler">Assembler</a>
+    <a href="index.html" aria-current="page">Blog</a>
+    <a href="https://github.com/relmer/Casso">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<article class="post">
+<h1>Nobody had ever read the bits</h1>
+<p class="spec">By Rob Elmer, September 2026</p>
+<p>They had been sitting in a public photograph for years.</p>
+<p>The Mockingboard was a 1980s sound card for the Apple II, and the fancy model had a Votrax SSI-263 speech chip. Using that chip, games could make the computer actually speak. In 1983, this was pretty mind-blowing&mdash;Casso, the emulator I have been writing, <em>had</em> to support it.</p>
+<h2>How a chip talks</h2>
+<p>Here's how a chip like that produces speech. It doesn't store recordings; there was no room for that in 1983. Instead, it synthesizes speech the way your mouth does: a buzz source (vocal cords) and a hiss source (air through a narrow gap), pushed through filters that imitate the shape of your throat and mouth. Its phonetic vocabulary is a set of 64 phonemes, the individual sounds of speech, which represent all of the sounds that make up words.</p>
+<p>Those settings were burned into the chip's ROM at the factory. Votrax is long gone, the table was never published, and in forty years nobody had got it out. Every other emulator fakes it with recordings, substitute data from a different chip, or no speech at all.</p>
+<h2>1,856 connections</h2>
+<p>Visual6502.org has <a href="http://www.visual6502.org/images/pages/Silicon_Systems_SSI_263P_die_shots.html">die photographs</a> taken through a microscope. The ROM region stands out, and the detail is good enough to see the bits: each 1 is a connection between two traces, each 0 the absence of one. The bits form a grid of rows and columns, and from the counts of each, it was obvious that the columns held the phoneme, and the rows held the settings for each of them. 64 phonemes * 29 bits each = 1,856 connections or gaps, sitting in plain sight for years. Nobody had ever read them.</p>
+<p>So I read them. Well, I had Claude read them&mdash;1,856 is too many things for a meatbag to count.</p>
+<figure><a class="zoom" href="../img/blog/full/ssi-263-die.webp"><img src="../img/blog/ssi-263-die.webp" width="1600" height="756" loading="lazy" alt="Die photo of the SSI-263 ROM with a green or red box around each bit, a label for each row, and a phoneme above each column"></a><figcaption>The ROM, with every bit decoded. Green box: contact present, a 1. Red: absent, a 0. Each column is one phoneme, and each row is one bit of its settings. Die photo &copy; 2011 <a href="http://www.visual6502.org/images/pages/Silicon_Systems_SSI_263P_die_shots.html">Visual6502.org</a>, labels added.</figcaption></figure>
+<h2>The detective work</h2>
+<p>That was the easy half. Raw bits without labels are useless, and working out which row held which setting took real detective work. One row was identical for every vowel but split Z from S, so that had to be the vocal-cord switch. One field was set for exactly four columns, M, N, NG and one more, so that was the nasal flag. The formant rows gave themselves away by moving correctly: line the vowels up EE, AH, OO and the numbers rise and fall the way a jaw does.</p>
+<h2>731 Hz</h2>
+<p>Then the check that settled it. I ran the chip's stored parameters for the "ah" in father through the actual circuit math and got 731 Hz. Linguists measured that vowel in human speech decades before the chip existed and got 730.</p>
+<h2>First words</h2>
+<p>With the SSI-263's secret decoder ring in hand, implementing the emulation was easy, and now Casso speaks with the chip's real voice, the first emulator anywhere to do it.</p>
+<p>Its first words, spelled the way the chip needs them, one phoneme at a time:</p>
+<p>K AE S O OU, R AH K S.</p>
+<p>"CASSO ROCKS."</p>
+<p>I regret nothing.</p>
+<h2>Then it sang Daisy</h2>
+<p>Then I gave it something to say. An emulated Apple II doing impressions, using the parameters burned into a 1983 Votrax SSI-263 speech chip. Not recordings. The chip's own synthesis, one formant at a time.</p>
+<ul>
+<li>"I'm sorry, Dave. I'm afraid I can't do that."</li>
+<li>"Greetings, Professor Falken. Shall we play a game?"</li>
+<li>"By your command, Imperious Leader."</li>
+</ul>
+<p>WarGames came out in 1983, the same year as the chip. Kids heard Joshua in a theater that summer, then went home to an Apple II that could almost do it.</p>
+<p>And then Daisy, because it had to be Daisy.</p>
+<figure><a class="zoom" href="../img/blog/full/hal.webp"><img src="../img/blog/hal.webp" width="1400" height="1273" loading="lazy" alt="Casso&#x27;s 3D desk with HAL 9000&#x27;s red eye on the monitor and the words Daisy Daisy"></a><figcaption>The speech demo in Casso, partway through Daisy Bell.</figcaption></figure>
+<p>That one runs deeper than the Kubrick reference. Daisy Bell was the first song a computer ever sang, on an IBM 704 at Bell Labs in 1961. Arthur C. Clarke happened to be visiting, heard it, and gave it to HAL seven years later. Every talking computer since has been quoting a room full of vacuum tubes.</p>
+<p>So: a chip from 1983, its voice read off a die photograph in 2026, doing the same song it has always come back to.</p>
+<p>To hear it, boot the <a href="https://github.com/relmer/Casso/blob/master/Apple2/Demos/mockingboard-speech-demo-dhgr.dsk">speech demo disk</a> in Casso. The <a href="https://github.com/relmer/Casso/blob/master/specs/024-mockingboard-speech/rom-extraction/decoded-data.md">decoded table and how it was read</a> are in the Casso repo.</p>
+<p class="end">Casso is a free, open source Apple II emulator for Windows, and Casso Explorer comes with it. <a href="../index.html">See what Casso does</a></p>
+</article>
+
+</main>
+
+<footer>
+  <nav aria-label="Project links">
+    <a href="https://github.com/relmer/Casso">Source code</a>
+    <a href="https://github.com/relmer/Casso/blob/master/CHANGELOG.md">Changelog</a>
+    <a href="https://github.com/relmer/Casso/issues">Report a problem</a>
+    <a href="https://github.com/relmer/Casso/blob/master/LICENSE">MIT license</a>
+  </nav>
+  <p class="small">Casso is not affiliated with Apple Inc. Apple and Apple II are trademarks of Apple Inc.</p>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d27ab1f76dc447eb8a8585971f77332e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

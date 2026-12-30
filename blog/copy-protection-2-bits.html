@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tricks in the bits: Apple II copy protection, part 2 - Casso</title>
+<meta name="description" content="How Apple II games hid copy protection in the bits: changed markers, weak bits, timing bits, and missing sync on Ultima IV, Archon, and Rocky&#x27;s Boots.">
+<meta name="theme-color" content="#1b2230">
+<link rel="canonical" href="https://cassoemu.com/blog/copy-protection-2-bits.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cassoemu.com/blog/copy-protection-2-bits.html">
+<meta property="og:title" content="Tricks in the bits">
+<meta property="og:description" content="How Apple II games hid copy protection in the bits: changed markers, weak bits, timing bits, and missing sync on Ultima IV, Archon, and Rocky&#x27;s Boots.">
+<meta property="og:image" content="https://cassoemu.com/img/blog/archon-markers.webp">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="888">
+<meta property="og:image:alt" content="Archon&#x27;s track 3 in the Disk Inspector: a standard address field, then a data field that starts D5 BB CF and is listed as other nibbles">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../style.css">
+<script src="../viewer.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="brand" href="../index.html"><img src="../img/icon.png" alt="" width="36" height="36">Casso</a>
+  <nav aria-label="Main">
+    <a href="../index.html#emulator">Machines</a>
+    <a href="../customize.html">Customize</a>
+    <a href="../disks.html">Disks and transfers</a>
+    <a href="../index.html#assembler">Assembler</a>
+    <a href="index.html" aria-current="page">Blog</a>
+    <a href="https://github.com/relmer/Casso">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<article class="post">
+<h1>Tricks in the bits</h1>
+<p class="spec">Apple II copy protection, part 2 of 4. By Rob Elmer, December 2026</p>
+<p>A copy of Ultima IV so perfect that it doesn't boot.</p>
+<p>Part 1 covered the rules: every byte on the disk has its high bit set, no more than two 0s in a row, self-sync between fields, <code>D5 AA 96</code> and <code>D5 AA AD</code> on every sector. A sector copier copies the sector data and rebuilds the rest by those rules. So publishers broke the rules, and then checked for the broken parts. Here are the ways that turned up while building the capture.</p>
+<h2>Break the markers</h2>
+<p>From track 3 on, Archon (Electronic Arts) starts its data fields with <code>D5 BB CF</code> instead of <code>D5 AA AD</code>, so standard RWTS can't read them. Casso Explorer's first sector pass over Archon found 496 of 560 sectors unreadable. Infocom's The Witness uses <code>D5 AA BC</code> for most data fields on tracks 1 to 28. Ultima IV goes further: the first byte of the address prolog changes from track to track (D5, D7, DD, DF, F5, F7), the address fields have no <code>DE AA</code> epilog, and from track 4 on the data prolog is <code>D5 AA B5</code>.</p>
+<figure><a class="zoom" href="../img/blog/full/archon-markers.webp"><img src="../img/blog/archon-markers.webp" width="1400" height="888" loading="lazy" alt="Archon&#x27;s track 3 in the Disk Inspector: a standard address field, then a data field that starts D5 BB CF and is listed as other nibbles"></a><figcaption>Archon, track 3. The address field is standard, but the data field starts with D5 BB CF.</figcaption></figure>
+<h2>Break the two-zero rule, just a little</h2>
+<p>Apventure to Atlantis ends every field with <code>E2 AA EB</code> instead of <code>DE AA EB</code>. E2 is 11100010, three 0s in a row, which is against the rules. The two-zero rule is conservative, though, and a real drive reads E2 reliably anyway. The game's RWTS checks for it with <code>CMP #$E2</code> at <code>$B934</code> and <code>$B990</code>, so a copier that follows the rules and "fixes" it to DE writes a disk that doesn't boot.</p>
+<h2>Break the rule, a lot</h2>
+<p>Right after track 0 sector 0's address field, Ultima IV's disk has bytes written with long runs of 0s on purpose. Those bytes read differently every time, because the amplifier from part 1 turns the silence into random 1s. The loader at <code>$B83E</code> reads them over and over, and if they come back the same seven times, it wipes memory and hangs. A perfect copy fails because it's too perfect. Apple's Stellar Invaders has a stretch with no flux changes after the address fields on most tracks, so the bytes there come out different on every read. Lode Runner has stretches like that too.</p>
+<h2>Hide information in timing</h2>
+<p>On Rocky's Boots, a sector on track 34 has a run of E7 bytes, some followed by one or two extra 0 bits. The 6502 reads the same E7 either way, since the shift register ignores 0s until the next 1, and writing those 0s takes nothing more than storing the next byte 4 or 8 cycles late. But the extra 0s take 4 cycles each, and the game measures them. A sector copy has the right bytes but the wrong timing.</p>
+<figure><a class="zoom" href="../img/blog/full/rockys-boots.webp"><img src="../img/blog/rockys-boots.webp" width="1223" height="1323" loading="lazy" alt="The bytes of a Rocky&#x27;s Boots sector, with an outlined run of E7 bytes marked +1 and +2"></a><figcaption>Rocky's Boots, track 34, sector $F in the Nibbles view. Each +1 or +2 after an E7 is a byte followed by that many extra 0 bits. The bytes are identical; only the timing differs.</figcaption></figure>
+<h2>Break the sync</h2>
+<p>Karateka and Lode Runner write runs of FF without the two trailing 0s, so they look like sync but aren't, and the exact bit framing after them matters. Karateka's tracks are also packed, with no real sync gap. Choplifter's track 0 is 4-and-4 with no sync bytes at all. With no sync, each turn of the disk frames the bytes differently, so there's no byte sequence that repeats from one turn to the next.</p>
+<h2>Skip the standard sectors</h2>
+<p>Karateka's track 0 doesn't have a single one, and Hard Hat Mack's catalog track has no sector that reads. Full Send first took both for an empty drive.</p>
+<h2>Mix in other encodings</h2>
+<p>Where in the World Is Carmen Sandiego uses custom marks and 4-and-4 data, where a data byte of FF is written <code>FF FF</code>. That looks a lot like sync, and my first captures stored it as sync. The loader then read every FF twice, and everything after it was off by one.</p>
+<h2>Replace the format outright</h2>
+<p>Prince of Persia uses a custom RWTS, RWTS18, with six 768-byte sectors a track instead of sixteen 256-byte ones. A sector copier finds nothing it recognizes.</p>
+<p>Every one of these reads fine on the original, because the original was written by a machine that broke the rules on purpose, and the loader checks for exactly those breaks.</p>
+<p>Next come the tricks in the geometry, where the problem isn't what's on a track but where it is.</p>
+<nav class="parts" aria-label="More in this series"><a href="copy-protection-1-disk-ii.html"><span>Part 1</span>How a Disk II works</a><a class="next-part" href="copy-protection-3-geometry.html"><span>Part 3</span>Tricks in the geometry</a></nav>
+<p class="end">The pictures in this post are screenshots of Casso Explorer's <a href="../disks.html#explorer">Disk Inspector</a>, with labels and highlights added. Casso is a free, open source Apple II emulator for Windows, and Casso Explorer comes with it. <a href="../index.html">See what Casso does</a></p>
+</article>
+
+</main>
+
+<footer>
+  <nav aria-label="Project links">
+    <a href="https://github.com/relmer/Casso">Source code</a>
+    <a href="https://github.com/relmer/Casso/blob/master/CHANGELOG.md">Changelog</a>
+    <a href="https://github.com/relmer/Casso/issues">Report a problem</a>
+    <a href="https://github.com/relmer/Casso/blob/master/LICENSE">MIT license</a>
+  </nav>
+  <p class="small">Casso is not affiliated with Apple Inc. Apple and Apple II are trademarks of Apple Inc.</p>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d27ab1f76dc447eb8a8585971f77332e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

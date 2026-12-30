@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Casso Explorer copies them: Apple II copy protection, part 4 - Casso</title>
+<meta name="description" content="How Casso Explorer copies protected Apple II disks with a stock Apple //c and a serial cable, then writes them back to real floppies.">
+<meta name="theme-color" content="#1b2230">
+<link rel="canonical" href="https://cassoemu.com/blog/copy-protection-4-copying.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cassoemu.com/blog/copy-protection-4-copying.html">
+<meta property="og:title" content="How Casso Explorer copies them">
+<meta property="og:description" content="How Casso Explorer copies protected Apple II disks with a stock Apple //c and a serial cable, then writes them back to real floppies.">
+<meta property="og:image" content="https://cassoemu.com/img/blog/full-send.webp">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="741">
+<meta property="og:image:alt" content="The Full Send window capturing a copy-protected disk, reading between tracks at track 29.25">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../style.css">
+<script src="../viewer.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="brand" href="../index.html"><img src="../img/icon.png" alt="" width="36" height="36">Casso</a>
+  <nav aria-label="Main">
+    <a href="../index.html#emulator">Machines</a>
+    <a href="../customize.html">Customize</a>
+    <a href="../disks.html">Disks and transfers</a>
+    <a href="../index.html#assembler">Assembler</a>
+    <a href="index.html" aria-current="page">Blog</a>
+    <a href="https://github.com/relmer/Casso">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<article class="post">
+<h1>How Casso Explorer copies them</h1>
+<p class="spec">Apple II copy protection, part 4 of 4. By Rob Elmer, December 2026</p>
+<p>So I finally wrote a nibble copier, about forty years too late. Fitting, since timing is the whole problem.</p>
+<p>Casso Explorer connects to a real Apple over a serial cable with CassoLink, with no software needed on the Apple first. Its Full Send feature images floppies in bulk, one after another. A disk is captured raw when the sector pass finds unreadable sectors, a file system it doesn't recognize, boot code other than the DOS 3.3, ProDOS, or Pascal loader, or a program that accesses the drive's soft switches directly. It doesn't need an EDD card. Wizardry passes all four checks, so raw capture is also on the drive's menu.</p>
+<figure><a class="zoom" href="../img/blog/full/full-send.webp"><img src="../img/blog/full-send.webp" width="1400" height="741" loading="lazy" alt="The Full Send window capturing a copy-protected disk, reading between tracks at track 29.25"></a><figcaption>Full Send finds a protected disk and switches to raw capture.</figcaption></figure>
+<h2>What the Apple can see</h2>
+<p>The catch: the Apple can't see flux. All it has is the same latch RWTS reads. So the capture is cycle-counted 6502 code, and the PC does the thinking.</p>
+<p>The head steps through 35 tracks in quarter steps, reading about two turns at each position into <code>$5000</code> to <code>$8FFF</code>. That's what catches the tricks between tracks from part 3: Arcticfox's fat track reads the same from 4.75 to 6.5, Karateka's arcs turn up at 2.5, and Carmen Sandiego's track is at 7.5.</p>
+<h2>Reading the latch twice</h2>
+<p>Timing comes from reading the latch twice. From part 1: a byte stays in the latch until the next 1 arrives, so 0s after it make it stay there longer. A few cycles after the code finds a byte, it reads the latch again. If the same byte is in it, 0s probably followed it. That's how the Rocky's Boots timing bits from part 2 are caught. "Probably," because the first read can catch a byte anywhere in its 4 microseconds, and on a //c a byte also stays in the IWM longer than in a Disk II's latch. So it takes statistics. Each track is read three times, at 8, 12, and 8 cycles. On a //c, a track that isn't plain is read 8 more times at 10 cycles, and 8 more if any byte is in doubt. That's where Ultima IV's 19 reads a track come from: its loader times the 0s after each address field.</p>
+<p>At 10 cycles, the second read finds a byte with one 0 after it about 40% of the time, and a byte with two nearly every time. The first version split them at 70%. But "nearly every time" turned out to be 99% on an emulated //c, 92% on my real one, and 85% on an emulated //e, so now and then a byte got the wrong count. Now the line is measured on each track. Its sync bytes have exactly two 0s after them, so how often the second read finds them is that machine's "nearly every time." The line goes where one 0 and two are equally likely, about 82%, 71% and 65% on those three machines, and a track with a byte within 5 points of the line is read eight more times.</p>
+<p>There was also a bug hiding in plain sight. The capture loop took one cycle longer after a byte the second read found, so every read of a track drifted into catching each byte at the same moment. The reads stopped being independent samples, and Rocky's Boots' timing bits came out wrong in all of them. With both paths the same length, those captures boot, and with the per-track line, emulated raw captures of Rocky's Boots with every timing bit right went from 95% to 100%. Both fixes are in Casso 1.34.2.</p>
+<h2>Finding one turn</h2>
+<p>On the PC, Casso finds where 64 bytes repeat, cuts out one turn, and lines up every other read against it, with a little slack for the bytes gained or lost at a write splice. Choplifter's no-sync track gets lined up by bits instead of bytes, since its bytes never repeat. A full Choplifter capture is about 2,290 reads.</p>
+<h2>Taking a vote</h2>
+<p>Then the reads vote. Where they match, that byte goes in the image. Where they differ over a stretch, it's weak, and it's written as a run of 0s, the WOZ convention for weak bits. An emulator reads random bits there, like a real drive. A sector that fails its checksum in one read is taken from a read where it decodes. Ultima IV needed two fixes here: 0s are never placed inside an address field, and after a nonstandard address field, a byte that differs on even one read counts as weak.</p>
+<figure><a class="zoom" href="../img/blog/full/ultima-iv.webp"><img src="../img/blog/ultima-iv.webp" width="1400" height="1001" loading="lazy" alt="The Ultima IV platter with flagged sectors in a spiral, above track 0 sector 0 unrolled, with 71 cells that have no flux change after the address field"></a><figcaption>Ultima IV's capture. Each track starts a little further around than the one before, and the capture stores every track at its real angle, so the flagged sectors form a spiral. Below it, track 0 sector 0 unrolled: the weak stretch after the address field, stored as 0s.</figcaption></figure>
+<p>Archon needed one too. Its loader stops looking after 96 address fields on track 1, and my first capture had a run of six 0s in the gap before sector 0's data field, where a byte was read at a write splice. So the loader missed sector 0 every time and stopped with an error. The fix was to cut any run like that down to two 0s, the most a normal track has.</p>
+<h2>Lining up the tracks</h2>
+<p>The tracks get lined up with each other. With no index hole, the capture waits for an address field on the track before, steps, and starts reading a fixed number of cycles later, measured on my //c. The PC then turns each track so the same angle on the disk is the same bit position in every track. Four Wizardry captures matched every count on the real //c within 6 bytes.</p>
+<p>Plain tracks are skipped. A track whose three reads each decode all 16 sectors with standard marks is taken from those reads, and the quarter tracks around it aren't read. That took Archon from 35 minutes and 330 reads to 7 minutes and about 120.</p>
+<p>The result is a WOZ 2 with a quarter-track map, marked synchronized, with the disk's write protection in INFO. The extra reads come with a cost. Captures on my //c take 7 minutes for Archon, 6 to 14 for Wizardry, about 20 for Karateka, and about 41 for Ultima IV. Casso can also run the capture against an emulated //c, which is how I tested and debugged it. There, Karateka and Lode Runner boot from 12 of 12 captures.</p>
+<h2>Writing it back</h2>
+<p>Then it goes back out. Casso writes a WOZ, NIB, or NB2 to a blank floppy as bits, each cell at exactly 4 cycles. Each write starts in sync ahead of the seam, so the end of the write doesn't overrun the start. Weak stretches get a little flux, not none.</p>
+<p>Karateka was the hard one. A write is about three quarter tracks wide, so writing track 2.5 wiped out the top of track 2. The fix was writing the arcs, not the tracks. Casso finds the arcs a track shares with its neighbors, plans one position for each, then writes them all in one timed pass, with the drive in read mode between arcs while the head steps. The arcs landed within 58 to 250 bits of where they were planned, with 870 to spare. Those copies boot on my //c in either drive.</p>
+<p>Copy-protected 3.5-inch disks are next. Those need a IIgs in fast mode or a //c Plus with its accelerator on.</p>
+<p>Forty years ago, this was Locksmith versus the publishers. It was a lot of fun to take a stab at it myself and push the Disk II and the 6502 to their limits.</p>
+<nav class="parts" aria-label="More in this series"><a href="copy-protection-3-geometry.html"><span>Part 3</span>Tricks in the geometry</a><a class="next-part" href="copy-protection-5-uncopied.html"><span>Part 5</span>What Casso Explorer can't copy</a></nav>
+<p class="end">The pictures in this post are screenshots of Casso Explorer's Full Send window and <a href="../disks.html#explorer">Disk Inspector</a>, with labels and highlights added. Casso is a free, open source Apple II emulator for Windows, and Casso Explorer comes with it. <a href="../index.html">See what Casso does</a></p>
+</article>
+
+</main>
+
+<footer>
+  <nav aria-label="Project links">
+    <a href="https://github.com/relmer/Casso">Source code</a>
+    <a href="https://github.com/relmer/Casso/blob/master/CHANGELOG.md">Changelog</a>
+    <a href="https://github.com/relmer/Casso/issues">Report a problem</a>
+    <a href="https://github.com/relmer/Casso/blob/master/LICENSE">MIT license</a>
+  </nav>
+  <p class="small">Casso is not affiliated with Apple Inc. Apple and Apple II are trademarks of Apple Inc.</p>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d27ab1f76dc447eb8a8585971f77332e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

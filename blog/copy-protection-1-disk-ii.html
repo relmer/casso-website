@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How a Disk II works: Apple II copy protection, part 1 - Casso</title>
+<meta name="description" content="How the Apple Disk II works, from the state machine and soft switches to sync bytes and sectors, and why it made copy protection possible.">
+<meta name="theme-color" content="#1b2230">
+<link rel="canonical" href="https://cassoemu.com/blog/copy-protection-1-disk-ii.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cassoemu.com/blog/copy-protection-1-disk-ii.html">
+<meta property="og:title" content="How a Disk II works">
+<meta property="og:description" content="How the Apple Disk II works, from the state machine and soft switches to sync bytes and sectors, and why it made copy protection possible.">
+<meta property="og:image" content="https://cassoemu.com/img/blog/disk-layout.webp">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="1103">
+<meta property="og:image:alt" content="A standard disk drawn as a platter with 16 address fields around each track, beside the bytes of track 0 sector 0: sync, address field, and data field">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../style.css">
+<script src="../viewer.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="brand" href="../index.html"><img src="../img/icon.png" alt="" width="36" height="36">Casso</a>
+  <nav aria-label="Main">
+    <a href="../index.html#emulator">Machines</a>
+    <a href="../customize.html">Customize</a>
+    <a href="../disks.html">Disks and transfers</a>
+    <a href="../index.html#assembler">Assembler</a>
+    <a href="index.html" aria-current="page">Blog</a>
+    <a href="https://github.com/relmer/Casso">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<article class="post">
+<h1>How a Disk II works</h1>
+<p class="spec">Apple II copy protection, part 1 of 4. By Rob Elmer, December 2026</p>
+<p>Every copy-protected Apple II disk traces back to one cost-cutting decision Steve Wozniak made in 1978.</p>
+<p>While building Casso Explorer, aka "Project Shoebox O' Disks," I ran into a dozen or so protection schemes for various disks in my collection. These disks are 40 years old, and certainly every one of them is available cracked already, but where's the fun in that? No, I had to get Casso Explorer to capture these copy-protected disks accurately, and to be able to write them back to a real floppy as well. As with most things, the journey was even more fun than the destination. This series walks through these schemes, and then through how the capture works. First, what the protection is protecting against.</p>
+<h2>Eight chips</h2>
+<p>To keep costs down, Woz's design kept the hardware as simple and dumb as possible. He had Shugart, who manufactured the drive, take most of the electronics off, about 20 chips by his count, and moved that work to the Disk II controller card and the 6502. The controller card has just eight chips: two 256-byte PROMs, a 74LS174 hex flip-flop, a 74LS323 shift register, a 74LS259 addressable latch for the soft switches, a 556 timer, and a 74LS05 and 74LS132 for glue. At Apple's volume, that's less than <code>$10</code> worth of chips in 1978.</p>
+<p>One PROM, P5, is the boot code. The other, P6, is the clever part: it's a lookup table, and with the 74LS174 storing the current state, the pair is a small state machine. Its inputs are the current state, read or write mode, the top bit of the shift register, and whether a flux pulse just arrived. Its outputs are the next state and one action for the shift register: shift in a 0 or a 1, clear it, load it from the data bus, or do nothing. That's the whole disk controller. The encoding, the markers, the checksums, finding a sector, and stepping the head are all 6502 code. Since software controls every bit, software can also write a disk that nothing else can read. The //c's IWM condenses the controller card's job into one chip. It works differently inside, but software reads bytes from it the same way.</p>
+<h2>Sixteen soft switches</h2>
+<p>The 6502 controls all of it through 16 soft switches at <code>$C080,X</code> to <code>$C08F,X</code>, where X is the slot times 16 (<code>$C0E0</code> in slot 6). In address order: <code>$C080</code> to <code>$C087</code> turn the four stepper phases off and on, <code>$C088</code> and <code>$C089</code> the motor, and <code>$C08A</code> and <code>$C08B</code> select drive 1 or 2. <code>$C08C</code> to <code>$C08F</code> are Q6 and Q7, which pick reading the latch, sensing write protect, loading the latch, or writing. Reading <code>$C08C,X</code> in read mode returns the shift register. So a read goes like this: select the drive, turn on the motor, step to the track by turning phases on and off in order, access <code>$C08E,X</code> for read mode, then loop on <code>$C08C,X</code>.</p>
+<h2>No start, and no track 0</h2>
+<p>The drive has no index hole sensor, so a track has no fixed start. It has no track 0 sensor either. To find track 0, the boot PROM steps the head outward 80 half tracks, more than the head can travel, and lets it bang against the stop. That's the nostalgic grinding noise at every Apple II boot.</p>
+<p>Tracks are two stepper phases apart. One phase on stops the head on a track or a half track. Two neighboring phases on stops it a quarter of the way. DOS uses only whole tracks, but the hardware is happy to read and write anywhere in between. That's part 3.</p>
+<h2>Bits and bytes</h2>
+<p>A track is one loop of flux changes at 300 rpm. A change in flux is a 1, a 4-microsecond cell with no change is a 0, so a byte takes 32 cycles and one turn is about 50,000 bits. In read mode, bits shift in from the right until the top bit is a 1. The 6502 reads <code>$C08C,X</code> in a loop until the top bit is set, and that's a byte. So every disk byte has its high bit set. The byte stays in the latch until the next 1 arrives, so 0s after a byte make it stay there longer. That detail matters a lot in parts 2 and 4.</p>
+<p>Writing works the other way. The 6502 loads a byte into the latch and the state machine shifts it out a bit every 4 microseconds. There's no buffer, so the write loop has to store the next byte exactly 32 cycles later, every time. Write it a few cycles late and the byte gets extra 0s after it. Sync bytes use that on purpose: they're written every 40 cycles, and the 8 extra cycles are two more 0s.</p>
+<p>The second rule: no more than two 0s in a row. With no flux changes for too long, the read amplifier turns its gain up until noise reads as 1s. The first P6 PROM couldn't even handle two 0s reliably, so DOS 3.1 and 3.2 used 5-and-3 encoding and 13 sectors a track. A new P6 PROM with the same hardware fixed that, and DOS 3.3 went to 6-and-2 and 16 sectors. 6-and-2 bytes can have at most one pair of 0s, and need two 1s in a row somewhere below the top bit. Exactly 64 values qualify, and D5 and AA aren't among them, so those two can only be markers. A 256-byte sector becomes 342 bytes plus a checksum.</p>
+<h2>Sync bytes and sectors</h2>
+<p>With no index, the reader can start anywhere, even mid-byte. Self-sync bytes fix that: FF followed by two 0s, 10 bits in all. A reader that starts mid-byte groups the bits into bytes at the wrong places. But a byte can't start with a 0, so any 0s between bytes get skipped. Each sync byte's two extra 0s shift where the next byte starts, and after five sync bytes the reader is on the real byte boundaries, wherever it started.</p>
+<p>Then 16 sectors. An address field is <code>D5 AA 96</code>, volume, track, sector, and checksum in 4-and-4, then <code>DE AA EB</code>. A data field is <code>D5 AA AD</code>, the 342 bytes, a checksum, and <code>DE AA EB</code>. With no track sensor, RWTS reads an address field to see which track the head is actually on.</p>
+<figure><a class="zoom" href="../img/blog/full/disk-layout.webp"><img src="../img/blog/disk-layout.webp" width="1400" height="1103" loading="lazy" alt="A standard disk drawn as a platter with 16 address fields around each track, beside the bytes of track 0 sector 0: sync, address field, and data field"></a><figcaption>A normal disk in Casso Explorer's Disk Inspector.</figcaption></figure>
+<figure><a class="zoom" href="../img/blog/full/track-close-up.webp"><img src="../img/blog/track-close-up.webp" width="1210" height="1226" loading="lazy" alt="A close-up of track 3, with labels on the sync gap, the address field, the data field, and the start of the next sector"></a><figcaption>The same disk in the Disk Inspector, zoomed in on one track: sync bytes, then an address field, then a data field.</figcaption></figure>
+<p>The boot PROM is the bare minimum of all this. It steps to track 0, finds sector 0, loads it at <code>$0800</code>, and jumps to <code>$0801</code>. The byte at <code>$0800</code> is the number of sectors to load. The PROM checks the data field's checksum but not the address field's, and it has no error handling, so with no disk in the drive it spins forever.</p>
+<h2>Everything else</h2>
+<p>A sector copier, or a .dsk image, copies the 256 bytes of each sector and rebuilds everything else: the sync, the markers, the gaps, the volume number, and where each sector sits relative to the tracks next to it. That "everything else" is where copy protection lives.</p>
+<nav class="parts" aria-label="More in this series"><a class="next-part" href="copy-protection-2-bits.html"><span>Part 2</span>Tricks in the bits</a></nav>
+<p class="end">The pictures in this post are screenshots of Casso Explorer's <a href="../disks.html#explorer">Disk Inspector</a>, with labels and highlights added. Casso is a free, open source Apple II emulator for Windows, and Casso Explorer comes with it. <a href="../index.html">See what Casso does</a></p>
+</article>
+
+</main>
+
+<footer>
+  <nav aria-label="Project links">
+    <a href="https://github.com/relmer/Casso">Source code</a>
+    <a href="https://github.com/relmer/Casso/blob/master/CHANGELOG.md">Changelog</a>
+    <a href="https://github.com/relmer/Casso/issues">Report a problem</a>
+    <a href="https://github.com/relmer/Casso/blob/master/LICENSE">MIT license</a>
+  </nav>
+  <p class="small">Casso is not affiliated with Apple Inc. Apple and Apple II are trademarks of Apple Inc.</p>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d27ab1f76dc447eb8a8585971f77332e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tricks in the geometry: Apple II copy protection, part 3 - Casso</title>
+<meta name="description" content="How Wizardry, Archon, Karateka, and Bandits used track angles, fat tracks, quarter tracks, and bit speed as Apple II copy protection.">
+<meta name="theme-color" content="#1b2230">
+<link rel="canonical" href="https://cassoemu.com/blog/copy-protection-3-geometry.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cassoemu.com/blog/copy-protection-3-geometry.html">
+<meta property="og:title" content="Tricks in the geometry">
+<meta property="og:description" content="How Wizardry, Archon, Karateka, and Bandits used track angles, fat tracks, quarter tracks, and bit speed as Apple II copy protection.">
+<meta property="og:image" content="https://cassoemu.com/img/blog/wizardry.webp">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="909">
+<meta property="og:image:alt" content="Two platters with sector 0 highlighted on tracks 10 to 14. On the original it is at a different angle on each track, and on the sector copy it is at the same angle on every track">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../style.css">
+<script src="../viewer.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="brand" href="../index.html"><img src="../img/icon.png" alt="" width="36" height="36">Casso</a>
+  <nav aria-label="Main">
+    <a href="../index.html#emulator">Machines</a>
+    <a href="../customize.html">Customize</a>
+    <a href="../disks.html">Disks and transfers</a>
+    <a href="../index.html#assembler">Assembler</a>
+    <a href="index.html" aria-current="page">Blog</a>
+    <a href="https://github.com/relmer/Casso">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<article class="post">
+<h1>Tricks in the geometry</h1>
+<p class="spec">Apple II copy protection, part 3 of 4. By Rob Elmer, December 2026</p>
+<p>Wizardry's devs paid attention in geometry class.</p>
+<p>Part 1 left two loose ends: tracks with no fixed start, because the drive has no index hole, and a read/write head that can stop on quarter tracks that DOS never uses. Both turned into copy protection.</p>
+<h2>Wizardry: the angle between tracks</h2>
+<p>Wizardry I (v2.1) was the hardest to find, because every sector reads perfectly. A 6502 routine called from its Pascal code finds sector 0's address field on one track, steps the head one track without waiting for it to settle, and counts disk bytes until sector 0 of the next track comes around. That count measures the angle between the two tracks. It does this four times across tracks 10 to 14, and the fourth count has to land in a narrow window, about 1,898 to 1,965 bytes on my copy. A sector image rebuilds every track with sector 0 in the same spot, the count comes back 4,559, and the game crashes into a BRK.</p>
+<figure><a class="zoom" href="../img/blog/full/wizardry.webp"><img src="../img/blog/wizardry.webp" width="1400" height="909" loading="lazy" alt="Two platters with sector 0 highlighted on tracks 10 to 14. On the original it is at a different angle on each track, and on the sector copy it is at the same angle on every track"></a><figcaption>Wizardry, tracks 10 to 14: the original on the left, a sector copy on the right.</figcaption></figure>
+<p>Beyond the regular Kobolds and Orcs, Wizardry held another trap. I'm not sure if it was really part of its copy protection scheme, but it was a surprise that caused an otherwise good copy of the game not to work. After the title screen, it writes to its boot disk. On the original disk, which is write-protected, the write fails and the menu appears. On a writable disk or .woz file, the write succeeds and the screen goes blank.</p>
+<h2>Archon and Arcticfox: the fat track</h2>
+<p>Electronic Arts used a fat track on both Archon and Arcticfox: one ring of data wide enough to cover tracks 5 and 6 and the quarter tracks in between. Track 6's address fields are even numbered track 5. The loader reads it at 5, 5.5, and 6, and the game doesn't boot if any of them is missing. A normal drive can't write a ring that wide in one pass.</p>
+<h2>Karateka: the quarter tracks</h2>
+<p>Tracks are 1/48 of an inch apart, but the head can stop every 1/192 of an inch, and the stripe of flux it writes is wider than a quarter step. So a head a quarter track off can read a track, and a head half a track off sits between two and picks up a mix of both. That lets a disk split a ring between two half tracks, each using part of the turn, or put tracks at odd spots.</p>
+<p>Karateka uses the quarter tracks. Around track 2 its loader reads four short arcs, each about a sixth of a turn:</p>
+<ul>
+<li><code>D5 AA AA</code> at about 36 degrees, on tracks 2.0 and 2.25</li>
+<li><code>B5 AA AB</code> at about 133 degrees, from 2.0 to 3.25</li>
+<li><code>B7 AB AA</code> at about 230 degrees, on 2.0 and 2.25</li>
+<li><code>BC AB AB</code> at about 331 degrees, from 2.0 to 3.25</li>
+</ul>
+<p>The game reads D5 and B7 with the head on track 2.0, and B5 and BC on track 2.5. A copier that only handles whole tracks never writes a clean track 2.5, so the game reads a mix of tracks 2 and 3 there. More on that in part 4.</p>
+<figure><a class="zoom" href="../img/blog/full/karateka.webp"><img src="../img/blog/karateka.webp" width="1400" height="1186" loading="lazy" alt="A close-up of Karateka from track 1 to track 4, with an outlined arc marked D5 AA AA on tracks 2 and 2.25"></a><figcaption>Karateka around track 2, zoomed in on the platter. Each ring is a quarter track.</figcaption></figure>
+<h2>Carmen Sandiego: a track at 7.5</h2>
+<p>Carmen Sandiego writes some tracks off the normal grid, and its loader reads one at 7.5, so a copy that puts every track in its usual place puts that data where the loader isn't looking. My capture first dropped 7.5, because its reads were a mix of 7.25 and 7.75.</p>
+<h2>Bandits: the speed</h2>
+<p>Bandits hides its key in speed, not position. Its bits are written in groups, some slightly fast and some slightly slow, so the same 1s and 0s arrive at different times. Its loader times each group and builds a decode key from the result. A copier that writes the right bits at one steady speed loses the key.</p>
+<figure><a class="zoom" href="../img/blog/full/bandits.webp"><img src="../img/blog/bandits.webp" width="1400" height="1079" loading="lazy" alt="The flux timing of a Bandits track: alternating bands of fast and slow bits, with a chart of the time between flux changes"></a><figcaption>Bandits, track 4.5 in the Timing view. Blue bits were written fast, and orange ones slow.</figcaption></figure>
+<h2>The real problem</h2>
+<p>All of this leads to the real problem for a copier. Copying the angle between tracks requires a reference point, and the Disk II doesn't have one. The only way to find a position on the disk is to read it.</p>
+<nav class="parts" aria-label="More in this series"><a href="copy-protection-2-bits.html"><span>Part 2</span>Tricks in the bits</a><a class="next-part" href="copy-protection-4-copying.html"><span>Part 4</span>How Casso Explorer copies them</a></nav>
+<p class="end">The pictures in this post are screenshots of Casso Explorer's <a href="../disks.html#explorer">Disk Inspector</a>, with labels and highlights added. Casso is a free, open source Apple II emulator for Windows, and Casso Explorer comes with it. <a href="../index.html">See what Casso does</a></p>
+</article>
+
+</main>
+
+<footer>
+  <nav aria-label="Project links">
+    <a href="https://github.com/relmer/Casso">Source code</a>
+    <a href="https://github.com/relmer/Casso/blob/master/CHANGELOG.md">Changelog</a>
+    <a href="https://github.com/relmer/Casso/issues">Report a problem</a>
+    <a href="https://github.com/relmer/Casso/blob/master/LICENSE">MIT license</a>
+  </nav>
+  <p class="small">Casso is not affiliated with Apple Inc. Apple and Apple II are trademarks of Apple Inc.</p>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d27ab1f76dc447eb8a8585971f77332e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -22,3 +22,6 @@ update its entry.
 
 Each page ends with the Cloudflare Web Analytics script, which counts visits
 without cookies. Add it to any new page.
+
+The blog posts are in `blog`, and their pictures are in `img/blog`. To add a post,
+copy one of the pages, then link to it from `blog/index.html`.

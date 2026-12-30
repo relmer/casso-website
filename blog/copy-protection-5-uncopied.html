@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Casso Explorer can&#x27;t copy: Apple II copy protection, part 5 - Casso</title>
+<meta name="description" content="Why Bandits and Arcticfox are so hard to write with an Apple II, and how Applesauce and Greaseweazle compare.">
+<meta name="theme-color" content="#1b2230">
+<link rel="canonical" href="https://cassoemu.com/blog/copy-protection-5-uncopied.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cassoemu.com/blog/copy-protection-5-uncopied.html">
+<meta property="og:title" content="What Casso Explorer can&#x27;t copy">
+<meta property="og:description" content="Why Bandits and Arcticfox are so hard to write with an Apple II, and how Applesauce and Greaseweazle compare.">
+<meta property="og:image" content="https://cassoemu.com/img/blog/bandits.webp">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="1079">
+<meta property="og:image:alt" content="The flux timing of a Bandits track: alternating bands of fast and slow bits, with a chart of the time between flux changes">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../style.css">
+<script src="../viewer.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="brand" href="../index.html"><img src="../img/icon.png" alt="" width="36" height="36">Casso</a>
+  <nav aria-label="Main">
+    <a href="../index.html#emulator">Machines</a>
+    <a href="../customize.html">Customize</a>
+    <a href="../disks.html">Disks and transfers</a>
+    <a href="../index.html#assembler">Assembler</a>
+    <a href="index.html" aria-current="page">Blog</a>
+    <a href="https://github.com/relmer/Casso">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<article class="post">
+<h1>What Casso Explorer can't copy</h1>
+<p class="spec">Apple II copy protection, part 5 of 4. By Rob Elmer, December 2026</p>
+<p>Part 5 of the unfortunately named 4-part series on Apple II copy protection: what Casso Explorer can't copy.</p>
+<p>Part 4 was about the disks I can copy with a stock //c and a serial cable. Here are the ones that beat me, and whether Applesauce or a Greaseweazle does any better.</p>
+<h2>Bandits: the clock is wrong</h2>
+<p>Sirius wrote Bandits in groups of 8 disk bytes, some slightly fast (about 3.75 microseconds per bit) and some slightly slow (about 4.08). The bits are ordinary, and they decode fine. The loader at <code>$0400</code> to <code>$07FF</code> reads those tracks with a fixed-timing loop, and whether each group arrives late becomes one bit of a decode key in <code>$3A</code>. The key should be <code>$8F</code>. Play the same bits back at one steady speed and it comes out <code>$00</code>, the checksum fails, and the boot hangs on a striped hi-res screen.</p>
+<p>An Apple II can read that, since it's how the game does it. It can't write it. In write mode, the Disk II's state machine shifts out one bit every 4 microseconds on a fixed clock. The 6502 picks which bits go out, and it can add 0s by storing the next byte late, but it can't make a bit shorter. A steady 4 microseconds reads as all slow groups. No clever 6502 code gets around that.</p>
+<p>My capture has a problem here too. It puts every track on that same 4 microsecond grid, so it would throw the timing away. The image that boots in Casso is a WOZ 2.1 with flux tracks, and it's not one of my captures.</p>
+<h2>Arcticfox and Archon: the head is too narrow</h2>
+<p>Part 3 covered Electronic Arts' fat track: one ring of data that reads at 5, 5.5, and 6. Capturing it works. Writing it is the trouble, because a write from my drive is only about three quarters of a track wide. So I erased the area, wrote one ring at 5.5, and counted on its edges to cover 5 and 6.</p>
+<p>It almost works. Here are the bad sector reads on my //c, Arcticfox's original against my copy:</p>
+<ul>
+<li>Track 5: original 0 of 99, copy 15 of 187</li>
+<li>Track 5.5: original 0 of 33, copy 0 of 195</li>
+<li>Track 6: original 0 of 365, copy 18 of 189</li>
+</ul>
+<p>The game goes over all three positions four times, 16 sectors a pass. If any of them is bad, it starts over once, and then it gives up with four blocks on the left edge of the screen and endless beeping. My copy booted on 1 try out of 5.</p>
+<p>The obvious fix is a second ring to widen the first. Each time I tried it, track 6 became unreadable. Where two rings overlap, they have to line up almost to the bit, and with no index hole, separate writes land tens of bits apart at best.</p>
+<p class="update"><strong>Update, December 23:</strong> Casso 1.35 erases the whole band, then writes the ring once, down the middle, before the tracks beside it. A copy of Archon written that way booted on my //c. Arcticfox has a stricter check, and I don't have a copy of it that boots every time.</p>
+<h2>3.5-inch disks: not done yet</h2>
+<p>Copy-protected 3.5-inch disks need a IIgs in fast mode or a //c Plus with its accelerator on. That one is only work I haven't done.</p>
+<h2>So what about modern hardware?</h2>
+<p>Applesauce and Greaseweazle connect a floppy drive to a computer over USB and skip the Disk II controller. They record the time between flux changes, not just the bits, so the 4 microsecond grid is gone.</p>
+<p>Applesauce is built for this. It drives a real Disk II, quarter tracks included, and an added sensor gives it the fixed reference point the drive never had, so it can line up the tracks. Its creator, John K. Morris, also created the WOZ format, and WOZ 2.1 added flux tracks for disks like Bandits. The spec mentions at least a dozen that need them. It can write protected disks too, although its wiki warns that it isn't a "press one button" job: you mark up where each track's write starts and stops. It should be able to write Bandits, but I haven't tried it, and I haven't found anyone who has. Fat tracks are another story. According to the same wiki, those were written in special drives, and typical consumer drives can't do it.</p>
+<p>Greaseweazle is more of a generalist. It can write Applesauce's A2R flux files to a disk, but it's made for PC-style drives. As of late 2024, its developer said it doesn't support driving a stepper's phases directly, which is how a Disk II gets to a quarter track. That rules out disks like Karateka, with data at 2.0 and 2.5 and different arcs on each. Standard disks are a better fit for it.</p>
+<p>So here's the score:</p>
+<ul>
+<li>Bandits: Casso Explorer can't write it. Applesauce should.</li>
+<li>Fat tracks: Casso Explorer reads them, and writes a copy of Archon that boots, but an Arcticfox that boots 1 time in 5. Applesauce reads them, and probably can't write them either.</li>
+</ul>
+<p>After forty years, the publishers still have a couple of wins. One took a faster clock, and the other took a wider head. Neither one comes in an Apple II.</p>
+<p>Have you written Bandits or a fat track back to a real floppy? <a href="https://github.com/relmer/Casso/issues">I'd love to know how.</a></p>
+<nav class="parts" aria-label="More in this series"><a href="copy-protection-4-copying.html"><span>Part 4</span>How Casso Explorer copies them</a></nav>
+<p class="end">Casso is a free, open source Apple II emulator for Windows, and Casso Explorer comes with it. <a href="../index.html">See what Casso does</a></p>
+</article>
+
+</main>
+
+<footer>
+  <nav aria-label="Project links">
+    <a href="https://github.com/relmer/Casso">Source code</a>
+    <a href="https://github.com/relmer/Casso/blob/master/CHANGELOG.md">Changelog</a>
+    <a href="https://github.com/relmer/Casso/issues">Report a problem</a>
+    <a href="https://github.com/relmer/Casso/blob/master/LICENSE">MIT license</a>
+  </nav>
+  <p class="small">Casso is not affiliated with Apple Inc. Apple and Apple II are trademarks of Apple Inc.</p>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d27ab1f76dc447eb8a8585971f77332e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
