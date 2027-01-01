@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Casso - Apple II emulator and disk manager for Windows</title>
-<meta name="description" content="Run Apple II software on Windows 10 and 11. Casso is a free, open source Apple II emulator, 6502/65C02 assembler, and disk manager in one app.">
+<meta name="description" content="Run Apple II software on Windows 10 and 11. Casso is a free, open source Apple II and Apple /// emulator, debugger, 6502/65C02 assembler, and disk manager in one app.">
 <meta name="theme-color" content="#1b2230">
 <link rel="canonical" href="https://cassoemu.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cassoemu.com/">
 <meta property="og:title" content="Casso - Your Apple II Swiss Army knife">
-<meta property="og:description" content="Run Apple II software on Windows 10 and 11. Casso is a free, open source Apple II emulator, 6502/65C02 assembler, and disk manager in one app.">
+<meta property="og:description" content="Run Apple II software on Windows 10 and 11. Casso is a free, open source Apple II and Apple /// emulator, debugger, 6502/65C02 assembler, and disk manager in one app.">
 <meta property="og:image" content="https://cassoemu.com/img/social-preview.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
@@ -34,7 +34,7 @@
     {
       "@type": "SoftwareApplication",
       "name": "Casso",
-      "description": "Casso is a free, open source Apple II emulator, 6502/65C02 assembler, and disk manager for Windows.",
+      "description": "Casso is a free, open source Apple II and Apple /// emulator, debugger, 6502/65C02 assembler, and disk manager for Windows.",
       "url": "https://cassoemu.com/",
       "image": "https://cassoemu.com/img/social-preview.png",
       "screenshot": "https://cassoemu.com/img/machine-2cplus.webp",
@@ -65,6 +65,7 @@
     <a href="customize.html">Customize</a>
     <a href="disks.html">Disks and transfers</a>
     <a href="index.html#assembler">Assembler</a>
+    <a href="index.html#debugger">Debugger</a>
     <a href="blog/index.html">Blog</a>
     <a href="https://github.com/relmer/Casso">GitHub</a>
   </nav>
@@ -75,13 +76,14 @@
 <section class="hero">
   <div class="intro">
     <h1>Your Apple&nbsp;II Swiss Army knife</h1>
-    <p class="lead">An Apple&nbsp;II emulator, a 6502 assembler, and a disk manager, all in one Windows app. Run your old software, open your old disks, and write something new.</p>
+    <p class="lead">An Apple&nbsp;II emulator, a debugger, a 6502 assembler, and a disk manager, all in one Windows app. Run your old software, open your old disks, and write something new.</p>
     <p class="actions">
       <a class="button installer" href="https://github.com/relmer/Casso/releases/download/v1.36.0/Casso-1.36.0.msixbundle">Download Casso</a>
       <a class="quiet" href="https://github.com/relmer/Casso/releases/latest">Release notes and other downloads</a>
       <a class="quiet" href="https://github.com/relmer/Casso">Source code on GitHub</a>
     </p>
     <p class="small">Version <span class="version">1.36.0</span>. Free and open source, for Windows 10 and 11.</p>
+    <p class="small">New in 1.36: a debugger that runs backward, the Apple ///, and CP/M. <a href="blog/casso-1-36.html">Take the tour</a></p>
   </div>
   <a class="zoom" href="img/machine-2cplus.webp"><img class="scene" src="img/machine-2cplus.webp" width="1840" height="870" alt="Casso's 3D desk: an Apple //c Plus monitor at the ProDOS 2.4.3 menu, beside a 3.5-inch drive" fetchpriority="high"></a>
 </section>
@@ -95,12 +97,12 @@
       <p>Pick a machine and the whole desk changes to match: monitor, drives, and all. Casso downloads the ROMs the first time you run it, with your permission.</p>
     </div>
 <div class="picker">
-  <div class="tabs" aria-label="Machines"><a href="#apple-2">Apple ][</a><a href="#apple-2-plus">Apple ][+</a><a href="#apple-2e">Apple //e</a><a href="#apple-2e-enhanced">Apple //e Enhanced</a><a href="#apple-2c">Apple //c</a><a href="#apple-2c-plus">Apple //c Plus</a></div>
+  <div class="tabs" aria-label="Machines"><a href="#apple-2">Apple ][</a><a href="#apple-2-plus">Apple ][+</a><a href="#apple-2e">Apple //e</a><a href="#apple-2e-enhanced">Apple //e Enhanced</a><a href="#apple-2c">Apple //c</a><a href="#apple-2c-plus">Apple //c Plus</a><a href="#apple-3">Apple ///</a><a href="#apple-3-plus">Apple /// Plus</a></div>
   <section class="machine" id="apple-2">
     <a class="zoom" href="img/machine-2.webp"><img src="img/machine-2.webp" width="1362" height="644" alt="The Apple ][ desk: a beige monitor with a short Integer BASIC program on its green screen, beside two stacked Disk II drives"></a>
     <div>
       <h3>Apple ][</h3>
-      <p class="spec">1977, 6502 at 1 MHz, 48 KB</p>
+      <p class="spec">1977, 6502 at 1 MHz, 48&nbsp;KB</p>
       <p>Integer BASIC in ROM, and a blinking cursor waiting for you.</p>
     </div>
     <details>
@@ -111,6 +113,7 @@
         <div><dt>Hard disks</dt><dd>Sider 10 MB and 20 MB</dd></div>
         <div><dt>Serial and network</dt><dd>Super Serial Card, Uthernet II</dd></div>
         <div><dt>Memory</dt><dd>Memory expansion card, 256 KB to 8&nbsp;MB</dd></div>
+        <div><dt>CP/M</dt><dd>Microsoft SoftCard</dd></div>
         <div><dt>Clock</dt><dd>ThunderClock card</dd></div>
         <div><dt>Printer</dt><dd>ImageWriter II</dd></div>
         <div><dt>Cassette</dt><dd>Panasonic RQ-309DS recorder</dd></div>
@@ -122,7 +125,7 @@
     <a class="zoom" href="img/machine-2plus.webp"><img src="img/machine-2plus.webp" width="1362" height="644" loading="lazy" alt="The Apple ][+ desk: a beige monitor running Hard Hat Mack in color, beside two stacked Disk II drives"></a>
     <div>
       <h3>Apple ][+</h3>
-      <p class="spec">1979, 6502 at 1 MHz, 64 KB</p>
+      <p class="spec">1979, 6502 at 1 MHz, 64&nbsp;KB</p>
       <p>Applesoft BASIC in ROM, and a Language Card in slot 0.</p>
     </div>
     <details>
@@ -133,6 +136,7 @@
         <div><dt>Hard disks</dt><dd>Apple Hard Disk 20SC, ProFile, and Sider</dd></div>
         <div><dt>Serial and network</dt><dd>Super Serial Card, Uthernet II</dd></div>
         <div><dt>Memory</dt><dd>Memory expansion card, 256 KB to 8&nbsp;MB</dd></div>
+        <div><dt>CP/M</dt><dd>Microsoft SoftCard</dd></div>
         <div><dt>Clock</dt><dd>ThunderClock card</dd></div>
         <div><dt>Printer</dt><dd>ImageWriter II</dd></div>
         <div><dt>Cassette</dt><dd>Panasonic RQ-309DS recorder</dd></div>
@@ -144,7 +148,7 @@
     <a class="zoom" href="img/machine-2e.webp"><img src="img/machine-2e.webp" width="1362" height="644" loading="lazy" alt="The Apple //e desk: a beige monitor with a cassowary in color, beside two stacked Disk II drives"></a>
     <div>
       <h3>Apple //e</h3>
-      <p class="spec">1983, 6502 at 1 MHz, 128 KB</p>
+      <p class="spec">1983, 6502 at 1 MHz, 128&nbsp;KB</p>
       <p>Lowercase, 80 columns, and double hi-res graphics.</p>
     </div>
     <details>
@@ -154,7 +158,8 @@
         <div><dt>Sound and speech</dt><dd>Mockingboard A or C</dd></div>
         <div><dt>Hard disks</dt><dd>Apple Hard Disk 20SC, ProFile, and Sider</dd></div>
         <div><dt>Serial and network</dt><dd>Super Serial Card, Uthernet II</dd></div>
-        <div><dt>Memory</dt><dd>Memory expansion card, 256 KB to 8&nbsp;MB</dd></div>
+        <div><dt>Memory</dt><dd>RamWorks III, up to 3 MB, and a memory expansion card, up to 8&nbsp;MB</dd></div>
+        <div><dt>CP/M</dt><dd>Microsoft SoftCard or Premium SoftCard IIe</dd></div>
         <div><dt>Clock</dt><dd>No-slot clock or ThunderClock card</dd></div>
         <div><dt>Printer</dt><dd>ImageWriter II</dd></div>
         <div><dt>Cassette</dt><dd>Panasonic RQ-309DS recorder</dd></div>
@@ -166,7 +171,7 @@
     <a class="zoom" href="img/machine-2ee.webp"><img src="img/machine-2ee.webp" width="1600" height="870" loading="lazy" alt="The Enhanced //e desk: a monitor showing the Total Replay menu, on top of two Disk II drives, with an Apple SCSI hard disk to the left"></a>
     <div>
       <h3>Apple //e Enhanced</h3>
-      <p class="spec">1985, 65C02 at 1 MHz, 128 KB</p>
+      <p class="spec">1985, 65C02 at 1 MHz, 128&nbsp;KB</p>
       <p>A 65C02 and MouseText. This one is running Total Replay from a SCSI hard disk.</p>
     </div>
     <details>
@@ -176,7 +181,8 @@
         <div><dt>Sound and speech</dt><dd>Mockingboard A or C</dd></div>
         <div><dt>Hard disks</dt><dd>Apple Hard Disk 20SC, ProFile, and Sider</dd></div>
         <div><dt>Serial and network</dt><dd>Super Serial Card, Uthernet II</dd></div>
-        <div><dt>Memory</dt><dd>Memory expansion card, 256 KB to 8&nbsp;MB</dd></div>
+        <div><dt>Memory</dt><dd>RamWorks III, up to 3 MB, and a memory expansion card, up to 8&nbsp;MB</dd></div>
+        <div><dt>CP/M</dt><dd>Microsoft SoftCard or Premium SoftCard IIe</dd></div>
         <div><dt>Clock</dt><dd>No-slot clock or ThunderClock card</dd></div>
         <div><dt>Printer</dt><dd>ImageWriter II</dd></div>
         <div><dt>Cassette</dt><dd>Panasonic RQ-309DS recorder</dd></div>
@@ -188,7 +194,7 @@
     <a class="zoom" href="img/machine-2c.webp"><img src="img/machine-2c.webp" width="1362" height="644" loading="lazy" alt="The Apple //c desk: a rounded platinum monitor with a green cassowary, beside a UniDisk 3.5 stacked on a 5.25-inch drive"></a>
     <div>
       <h3>Apple //c</h3>
-      <p class="spec">1984, 65C02 at 1 MHz, 128 KB</p>
+      <p class="spec">1984, 65C02 at 1 MHz, 128&nbsp;KB</p>
       <p>No slots. The drive is built in, and everything else plugs into the back.</p>
     </div>
     <details>
@@ -196,7 +202,8 @@
       <dl class="hw">
         <div><dt>Drives</dt><dd>Built-in 5.25-inch, plus up to three more: UniDisk 3.5, and one 5.25-inch</dd></div>
         <div><dt>Mouse</dt><dd>The //c mouse, moved by your PC's mouse</dd></div>
-        <div><dt>Memory</dt><dd>Memory expansion, 256 KB to 1 MB</dd></div>
+        <div><dt>Memory</dt><dd>Memory expansion, 256 KB to 1 MB, or a Z-RAM board</dd></div>
+        <div><dt>CP/M</dt><dd>Z-RAM II or Ultra 3 board</dd></div>
         <div><dt>Clock</dt><dd>No-slot clock</dd></div>
         <div><dt>Case switches</dt><dd>80/40 columns, and Dvorak keyboard</dd></div>
         <div><dt>Game input</dt><dd>Joystick or paddles</dd></div>
@@ -207,7 +214,7 @@
     <a class="zoom" href="img/machine-2cplus.webp"><img src="img/machine-2cplus.webp" width="1840" height="870" loading="lazy" alt="The Apple //c Plus desk: a rounded platinum monitor at the ProDOS 2.4.3 menu, beside an Apple 3.5 Drive"></a>
     <div>
       <h3>Apple //c Plus</h3>
-      <p class="spec">1988, 65C02 at up to 4 MHz, 128 KB</p>
+      <p class="spec">1988, 65C02 at up to 4 MHz, 128&nbsp;KB</p>
       <p>The last and fastest of the line, with an accelerator and a 3.5-inch drive inside.</p>
     </div>
     <details>
@@ -222,11 +229,47 @@
       </dl>
     </details>
   </section>
+  <section class="machine" id="apple-3">
+    <a class="zoom" href="img/machine-3.webp"><img src="img/machine-3.webp" width="1745" height="1546" loading="lazy" alt="The Apple /// desk: a Monitor /// and a ProFile hard disk on top of the computer, beside an external Disk ///. Business BASIC has a listing and a color bar chart on the screen"></a>
+    <div>
+      <h3>Apple ///</h3>
+      <p class="spec">1980, 6502 at up to 2 MHz, 128 or 256&nbsp;KB</p>
+      <p>SOS, Business BASIC, and a mode that runs Apple&nbsp;II software.</p>
+    </div>
+    <details>
+      <summary>Supported hardware</summary>
+      <dl class="hw">
+        <div><dt>Drives</dt><dd>Built-in 5.25-inch, plus up to three external Disk /// drives</dd></div>
+        <div><dt>Hard disks</dt><dd>ProFile, 5 MB or 10 MB</dd></div>
+        <div><dt>Serial</dt><dd>Printer, modem, TCP connection, or a COM port on your PC</dd></div>
+        <div><dt>Apple II emulation</dt><dd>48 KB, with Applesoft or Integer BASIC</dd></div>
+        <div><dt>Game input</dt><dd>Two joysticks</dd></div>
+      </dl>
+    </details>
+  </section>
+  <section class="machine" id="apple-3-plus">
+    <a class="zoom" href="img/machine-3plus.webp"><img src="img/machine-3plus.webp" width="1745" height="1546" loading="lazy" alt="The Apple /// Plus desk: a Monitor /// and a ProFile hard disk on top of the computer, beside an external Disk ///. The green screen has the Apple /// System Utilities menu"></a>
+    <div>
+      <h3>Apple /// Plus</h3>
+      <p class="spec">1983, 6502 at up to 2 MHz, 256&nbsp;KB</p>
+      <p>The last model in the /// line. Flip the interlace switch on its left side for 560&nbsp;x&nbsp;384 text.</p>
+    </div>
+    <details>
+      <summary>Supported hardware</summary>
+      <dl class="hw">
+        <div><dt>Drives</dt><dd>Built-in 5.25-inch, plus up to three external Disk /// drives</dd></div>
+        <div><dt>Hard disks</dt><dd>ProFile, 5 MB or 10 MB</dd></div>
+        <div><dt>Serial</dt><dd>Printer, modem, TCP connection, or a COM port on your PC</dd></div>
+        <div><dt>Apple II emulation</dt><dd>48 KB, with Applesoft or Integer BASIC</dd></div>
+        <div><dt>Game input</dt><dd>Two joysticks</dd></div>
+      </dl>
+    </details>
+  </section>
 </div>
     <div class="flat">
       <div class="head">
         <h3>Short on space? Go 2D.</h3>
-        <p>Three flat themes fill the window with the Apple's screen. In full screen, the menus, toolbar, and drives hide until you need them.</p>
+        <p>Three flat themes fill the window with the computer's screen. In full screen, the menus, toolbar, and drives hide until you need them.</p>
         <p><a href="customize.html#themes">Compare the themes</a></p>
       </div>
       <div class="four">
@@ -244,9 +287,14 @@
     <div class="facts">
       <div><h3>Nearly any disk image</h3><p>WOZ, including WOZ 2.1 with flux timing, plus DSK, PO, NIB, 2MG, HDV, and more. <a href="disks.html#formats">See every format</a></p></div>
       <div><h3>The right picture</h3><p>Color, green, amber, and white monitors, with scanlines, bloom, and phosphor trails you can adjust or turn off.</p></div>
-      <div><h3>Pick a card, any card</h3><p>Mockingboard sound and speech, Super Serial Card, Uthernet II networking, memory expansion, 3.5-inch drives, and hard disks.</p></div>
+      <div><h3>Pick a card, any card</h3><p>Mockingboard sound and speech, Super Serial Card, Uthernet II networking, up to 11 MB of memory, 3.5-inch drives, and hard disks.</p></div>
+      <div><h3>Pick up where you left off</h3><p>Casso saves the whole machine when you exit, and resumes it the next time. Or save a state to a file, and send a friend the exact moment before the final boss.</p></div>
+      <div><h3>A&gt; new way to run WordStar</h3><p>Add a Microsoft SoftCard, and boot CP/M. Turbo Pascal runs too.</p></div>
+      <div><h3>Call a BBS</h3><p><code>ATDT</code> works again. Dial over the internet, or connect to a real COM port on your PC.</p></div>
     </div>
     <div class="two">
+      <figure><a class="zoom" href="img/blog/full/rel-cpm-wordstar-screen.webp"><img src="img/blog/rel-cpm-wordstar-screen.webp" width="1200" height="840" loading="lazy" alt="WordStar with a few lines of text, on an Apple //e"></a><figcaption>WordStar on a //e with a Premium SoftCard IIe</figcaption></figure>
+      <figure><a class="zoom" href="img/blog/full/rel-bbs.webp"><img src="img/blog/rel-bbs.webp" width="1400" height="946" loading="lazy" alt="An 80-column call to a BBS. The first line is ATDT"></a><figcaption>A call to a BBS. No long distance charges.</figcaption></figure>
       <figure><a class="zoom" href="img/full/printer.webp"><img src="img/printer.webp" width="1100" height="782" loading="lazy" alt="The 3D ImageWriter II, with a color Print Shop page on fanfold paper that reads: Casso, now with a better printer!"></a><figcaption>Print to an ImageWriter II, then save the page or send it to a real printer.</figcaption></figure>
       <figure><a class="zoom" href="img/full/tape.webp"><img src="img/tape.webp" width="1100" height="730" loading="lazy" alt="The Casso desk with a Panasonic cassette recorder beside the monitor and drives"></a><figcaption>Feeling <i>extra</i> nostalgic? Casso even supports loading and saving programs on cassette tapes.</figcaption></figure>
     </div>
@@ -260,7 +308,7 @@
       <p>Put cards in the slots, and pick one of four themes. Keep the drives on the desk, or tuck them away until you need them.</p>
       <p><a href="customize.html">See the settings and themes</a></p>
     </div>
-    <a class="zoom" href="img/settings-slots.webp"><img src="img/settings-slots.webp" width="975" height="1092" loading="lazy" alt="The Slots tab in Settings, with a card in each slot and the Super Serial Card's DIP switches"></a>
+    <a class="zoom" href="img/settings-slots.webp"><img src="img/settings-slots.webp" width="1170" height="1356" loading="lazy" alt="The Slots tab in Machine configuration, with a card in each slot and the Super Serial Card's DIP switches"></a>
   </div>
 </section>
 
@@ -282,7 +330,7 @@
   <div class="wrap split">
     <div>
       <h2>From source to a bootable disk</h2>
-      <p>CassoCli assembles AS65 and Merlin source for the 6502 and 65C02, and writes the result straight onto a disk image. Boot it in Casso and try it.</p>
+      <p>CassoCli assembles AS65, Merlin, and ca65 source for the 6502 and 65C02, and writes the result straight onto a disk image. It links cc65 libraries too.</p>
       <p>It also turns a binary back into source that assembles to the same bytes, and runs 6502 code without opening the emulator.</p>
       <p><a href="https://github.com/relmer/Casso/blob/master/docs/Assembler.md">Read the assembler guide</a></p>
     </div>
@@ -294,6 +342,43 @@ CassoCli as65 prog.a65 --disk mydisk.dsk --as PROG
 
 <b># Boot it, then BRUN PROG</b>
 Casso --disk1 mydisk.dsk</code></pre>
+  </div>
+</section>
+
+<section class="beige" id="debugger">
+  <div class="wrap">
+    <div class="head">
+      <h2>A debugger that goes back in time</h2>
+      <p>You step one instruction too far. The byte is already wrong, and it's time to start over. Or press F7, and just step back.</p>
+      <p>Put a breakpoint on the byte, run backward, and stop where it was written. Or click a picture in the Wayback Machine, and go back to that moment.</p>
+    </div>
+    <figure><a class="zoom" href="img/blog/full/rel-debugger.webp"><img class="wide" src="img/blog/rel-debugger.webp" width="1400" height="948" loading="lazy" alt="Casso's debugger, with source code, memory, a heat map, and a profiler, and a strip of small screen pictures across the top"></a><figcaption>The Wayback Machine is the strip across the top.</figcaption></figure>
+    <div class="facts">
+      <div><h3>Your source</h3><p>Step through assembly, Applesoft BASIC, and C, with your labels, variables, and comments.</p></div>
+      <div><h3>The whole machine</h3><p>Watch memory light up in the heat map, find the slow parts with the profiler, and see every disk, sound, and video event.</p></div>
+      <div><h3>Your habits</h3><p>Type the AppleWin, GSSquared, WinDbg, or Apple&nbsp;II Monitor commands you already know.</p></div>
+    </div>
+    <p><a href="https://github.com/relmer/Casso/blob/master/docs/Debugger-Tutorial.md">Try the debugger tutorials</a></p>
+  </div>
+</section>
+
+<section class="dark" id="assistant">
+  <div class="wrap split">
+    <div>
+      <h2>Let an AI assistant drive</h2>
+      <p>Casso has an MCP server, so an assistant such as Claude can use it. It can boot a disk, type, look at the screen, set breakpoints, and run backward.</p>
+      <p>Ask it why your program crashes, and then go make a sandwich.</p>
+      <p><a href="https://github.com/relmer/Casso/blob/master/docs/DebuggerForAgents.md#through-an-mcp-client">Read the setup guide</a></p>
+    </div>
+    <pre tabindex="0" aria-label="Example MCP client settings"><code>{
+  "mcpServers": {
+    "casso": {
+      "command": "cassocli",
+      "args": ["mcp", "--allow-path",
+               "C:\\Work\\Game"]
+    }
+  }
+}</code></pre>
   </div>
 </section>
 
