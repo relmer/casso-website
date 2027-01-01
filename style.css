@@ -148,6 +148,7 @@ html:has(.viewer[open]) { overflow:hidden; }
 .post figcaption { color:var(--soft); }
 .post ul,.post ol { padding-left:24px; margin:0 0 18px; }
 .post code { font-size:.9em; background:var(--deep); padding:1px 5px; border-radius:4px; }
+.post pre { margin:0 0 24px; }
 .post .update { background:var(--deep); border-left:4px solid var(--green); padding:16px 20px; }
 .post .end { margin-top:40px; padding-top:20px; border-top:1px solid #3a465a; }
 .parts { display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; margin-top:44px; }

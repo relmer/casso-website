@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casso 1.36: an Apple ///, CP/M, and a time machine - Casso</title>
+<meta name="description" content="Casso 1.36 adds the Apple ///, CP/M, save states, BBS calls over the internet, a ca65 assembler and linker, a tester for real disk drives, and a debugger that goes back in time.">
+<meta name="theme-color" content="#1b2230">
+<link rel="canonical" href="https://cassoemu.com/blog/casso-1-36.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cassoemu.com/blog/casso-1-36.html">
+<meta property="og:title" content="Casso 1.36: an Apple ///, CP/M, and a time machine">
+<meta property="og:description" content="Casso 1.36 adds the Apple ///, CP/M, save states, BBS calls over the internet, a ca65 assembler and linker, a tester for real disk drives, and a debugger that goes back in time.">
+<meta property="og:image" content="https://cassoemu.com/img/blog/rel-debugger.webp">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="948">
+<meta property="og:image:alt" content="Casso's debugger, with a filmstrip of the session across the top and a preview of an earlier moment">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../style.css">
+<script src="../viewer.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="brand" href="../index.html"><img src="../img/icon.png" alt="" width="36" height="36">Casso</a>
+  <nav aria-label="Main">
+    <a href="../index.html#emulator">Machines</a>
+    <a href="../customize.html">Customize</a>
+    <a href="../disks.html">Disks and transfers</a>
+    <a href="../index.html#assembler">Assembler</a>
+    <a href="index.html" aria-current="page">Blog</a>
+    <a href="https://github.com/relmer/Casso">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<article class="post">
+<h1>Casso 1.36: an Apple ///, CP/M, and a time machine</h1>
+<p class="spec">By Rob Elmer, December 2026</p>
+<p>This release got a little out of hand.</p>
+<h2>A debugger with a Wayback Machine</h2>
+<p>Press F7. You can step backward, run backward to a breakpoint, or click a picture of an earlier moment and go back to it. It works with assembly, Applesoft BASIC, and C. It gets a post to itself next week.</p>
+<figure><a class="zoom" href="../img/blog/full/rel-debugger.webp"><img src="../img/blog/rel-debugger.webp" width="1400" height="948" loading="lazy" alt="The Casso debugger, with a strip of small screen pictures across the top"></a><figcaption>The Wayback Machine is the strip across the top.</figcaption></figure>
+<h2>The Apple ///</h2>
+<p>Casso now has the Apple /// and the Apple /// Plus. They boot SOS disks and run Business BASIC. You can connect up to three external Disk /// drives and a 5 MB or 10 MB ProFile hard disk. Turn on emulation, and the /// runs 48K Apple II software too. There's a 3D model of it for the desk, with a Monitor ///. The details are in the <a href="https://github.com/relmer/Casso/blob/master/docs/Apple3.md">Apple /// guide</a>.</p>
+<figure><a class="zoom" href="../img/blog/full/rel-apple3-desk.webp"><img src="../img/blog/rel-apple3-desk.webp" width="1400" height="1256" loading="lazy" alt="An Apple /// on a desk with a Monitor ///, a ProFile, and an external Disk ///. Business BASIC has a listing and a color bar chart"></a><figcaption>Business BASIC on an Apple ///, with a ProFile and an external Disk ///.</figcaption></figure>
+<h2>CP/M</h2>
+<p>Put a Microsoft SoftCard in a ][, ][+, or //e, boot a CP/M disk, and run WordStar or Turbo Pascal. The //e can have a Premium SoftCard IIe instead, with the CP/M that Microsoft made for it. The //c (but not the //c Plus) gets CP/M from a Z-RAM II or Ultra 3 board. The debugger works on Z80 code too.</p>
+<figure><a class="zoom" href="../img/blog/full/rel-cpm-wordstar-screen.webp"><img src="../img/blog/rel-cpm-wordstar-screen.webp" width="1200" height="840" loading="lazy" alt="WordStar with a few lines of text, on an Apple //e"></a><figcaption>WordStar on a //e with a Premium SoftCard IIe.</figcaption></figure>
+<h2>Call a BBS</h2>
+<p>Connect a Super Serial Card or a //c serial port to a modem that dials over the internet, to a TCP connection, or to a real COM port on your PC. <code>ATDT</code> works again. See the <a href="https://github.com/relmer/Casso/blob/master/docs/Serial.md">serial guide</a>.</p>
+<figure><a class="zoom" href="../img/blog/full/rel-bbs.webp"><img src="../img/blog/rel-bbs.webp" width="1400" height="946" loading="lazy" alt="An 80-column call to a BBS. The first line is ATDT"></a><figcaption>A call to a BBS running on the same PC. No long distance charges.</figcaption></figure>
+<h2>Pick up where you left off</h2>
+<p>Casso saves the whole machine when you exit or switch to another machine, and resumes it the next time, in the middle of a game if that's where you were. Each machine has a saved state, so you can leave a game on the //e, go do something on the ///, and come back to it. You can also save a state to a file at any time. The disks go in the file, so you can send a friend the exact moment before the final boss.</p>
+<figure><a class="zoom" href="../img/blog/full/rel-resume-switch.webp"><img src="../img/blog/rel-resume-switch.webp" width="1400" height="359" loading="lazy" alt="The same brick game twice. The score is 0140 on the left and 0150 on the right"></a><figcaption>Left: BRICKS on a //e. Right: the same game a moment after switching to an Apple /// and back.</figcaption></figure>
+<h2>ca65 and its linker</h2>
+<p><code>CassoCli</code> assembles ca65 source and links it with cc65 libraries, or does both in one step with <code>cl65</code>. Then step through your source in the debugger. See the <a href="https://github.com/relmer/Casso/blob/master/docs/Assembler.md#ca65">assembler guide</a>.</p>
+<h2>Let an AI assistant drive</h2>
+<p><code>CassoCli mcp</code> is an MCP server, which means that an AI assistant such as Claude can use Casso by itself. It can start a machine, put a disk in the drive, type, press keys, and look at the screen. It can also use the whole debugger: set breakpoints, read and change memory, step, and run backward.</p>
+<p>So you can write a program, and then ask your assistant to run it, find out why it crashes, and show you the line. Every call it makes is listed in the debugger's console, so you can watch it work. If it wants to change something in the past, Casso asks you first. It can use a temporary machine, so your saved one doesn't change. Disk writes are real, so give it a copy of any disk you care about.</p>
+<p>If you used the installer, this is the setup for most clients. Change the folder to the one with your disks and programs:</p>
+<pre>{
+  "mcpServers": {
+    "casso": {
+      "command": "cassocli",
+      "args": ["mcp", "--allow-path", "C:\\Work\\Game"]
+    }
+  }
+}</pre>
+<p>The list of tools is in the <a href="https://github.com/relmer/Casso/blob/master/docs/DebuggerForAgents.md#through-an-mcp-client">guide for AI assistants</a>. No AI? <code>CassoCli debug</code> runs debugger commands from a script, with no window (but only forward), so you can test your program every time you build it.</p>
+<h2>Test a real drive</h2>
+<p>If you have a real Apple II connected with CassoLink, Casso Drive Test checks a 5.25-inch drive's speed, stepper, alignment, reads, and writes. The speed test updates live while you turn the screw. It can also help you find out whether the disk or the drive is bad.</p>
+<figure><a class="zoom" href="../img/blog/full/rel-drive-test-drive.webp"><img src="../img/blog/rel-drive-test-drive.webp" width="1400" height="934" loading="lazy" alt="Casso Drive Test, with its tour open on the example computer"></a><figcaption>Casso Drive Test. This is the tour, with its example computer.</figcaption></figure>
+<h2>And the rest</h2>
+<ul>
+<li>Double lo-res graphics, and screens that switch video modes partway down</li>
+<li>A RamWorks III card with up to 3 MB for the //e</li>
+<li>Faster CassoLink. Over an Uthernet II, a 3.5-inch disk writes in about a third of the time.</li>
+<li>Customizable keyboard shortcuts. Pick the PC keys for Open Apple, Closed Apple, and the joystick buttons, and change the menu shortcuts. Casso warns you when a shortcut is already in use.</li>
+<li>A new Machine configuration window (Ctrl+Shift+,). If a setting isn't where you left it, look there.</li>
+<li>Faster search in Casso Explorer</li>
+<li>Corrected hi-res and double hi-res colors on a color monitor</li>
+<li>Fixes to the Mockingboard's timers, interrupts, and sound registers, found with the mb-audit test program</li>
+</ul>
+<p>Everything is in the <a href="https://github.com/relmer/Casso/blob/master/CHANGELOG.md">changelog</a>. Bring a snack.</p>
+<p>What should I write about next? <a href="https://github.com/relmer/Casso/issues">Let me know.</a></p>
+<p class="end">Casso is a free, open source Apple II emulator for Windows. <a href="../index.html">See what Casso does</a></p>
+</article>
+
+</main>
+
+<footer>
+  <nav aria-label="Project links">
+    <a href="https://github.com/relmer/Casso">Source code</a>
+    <a href="https://github.com/relmer/Casso/blob/master/CHANGELOG.md">Changelog</a>
+    <a href="https://github.com/relmer/Casso/issues">Report a problem</a>
+    <a href="https://github.com/relmer/Casso/blob/master/LICENSE">MIT license</a>
+  </nav>
+  <p class="small">Casso is not affiliated with Apple Inc. Apple and Apple II are trademarks of Apple Inc.</p>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d27ab1f76dc447eb8a8585971f77332e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
